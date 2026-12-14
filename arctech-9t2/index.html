@@ -7,10 +7,36 @@
 <meta name="description" content="Sample design for Arctech Engineers, Civil engineers and fabricators in Hosur. Not the official website.">
 <meta name="theme-color" content="#f5c400">
 <meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sample design made for Arctech Engineers. Not their official website.">
+<meta property="og:description" content="A sample website design for Arctech Engineers, civil engineers and fabricators in Hosur. Not the official website.">
+<meta property="og:url" content="https://vigneshraja2021.github.io/site-demos/arctech-9t2/">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5c400'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='18' fill='%231c1f22'%3EA%3C/text%3E%3C/svg%3E">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
+ .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}}
+[id]{scroll-margin-top:84px}
+.brand{min-height:44px}
+.nav a{min-height:44px;display:inline-flex;align-items:center}
+.jump{display:none}
+@media(max-width:899px){.jump{display:block}.jump-in{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 12px}
+ .jump a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}}
+.faq{display:grid}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
+.faq summary::-webkit-details-marker{display:none}
+.faq .pm{flex:none;width:16px;height:16px;position:relative}
+.faq .pm::before,.faq .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:currentColor;transition:transform .2s}
+.faq .pm::after{transform:rotate(90deg)}
+.faq details[open] .pm::after{transform:rotate(0)}
+.reach{list-style:none;display:grid}
+.reach li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:start}
+.reach .ra{grid-column:2;display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:10px}
+.reach .go{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}
+.reach .mail{overflow-wrap:anywhere}
+@media(max-width:599px){.reach .ra{grid-column:1/-1}}
 html[data-lang=en] span[lang=ta],html[data-lang=ta] span[lang=en]{display:none}
 html[data-lang=ta] body{line-height:1.7}
 html[data-lang=ta] :is(h1,h2,h3,h4,p,li,dt,dd,a,span,div,small,strong,b,button,blockquote,figcaption){letter-spacing:0!important;text-transform:none!important;font-style:normal!important}
@@ -21,7 +47,7 @@ button{font:inherit}
 .mail,.url{overflow-wrap:anywhere}
 .num{white-space:nowrap}
 .lang{display:flex;flex:none}
-.lang button{cursor:pointer;min-height:40px;min-width:44px;padding:8px 12px;line-height:1}
+.lang button{cursor:pointer;min-height:44px;min-width:48px;padding:8px 12px;line-height:1}
 .demo{text-align:center;font-size:13px;line-height:1.45;padding:7px 16px}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 .dock a{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;font-weight:700;font-size:16px}
@@ -29,7 +55,7 @@ body{padding-bottom:76px}
 @media(min-width:900px){.dock{display:none}body{padding-bottom:0}}
 @media(max-width:899px){main>section:first-of-type .btns a.btn:not(.primary){display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{.dock,.lang{display:none}body{padding:0}}
+@media print{.dock,.lang,.jump{display:none}body{padding:0}.rv{opacity:1!important;transform:none!important}}
 .disc+.disc{margin-top:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :root{--bg:#1b1d20;--panel:#25282c;--steel:#30353b;--line:#474d55;--text:#efede7;--muted:#bdb9b0;--yel:#f5c400;--yel2:#ffd83d;
@@ -83,12 +109,7 @@ html[data-lang=ta] .btn{font-family:var(--body);font-size:17px}
 .truss .bolt circle{fill:var(--yel)}.truss .grd{stroke:var(--line);stroke-width:2}
 .truss .hook path{fill:none;stroke:var(--yel);stroke-width:5}.truss .hook path:nth-child(2){fill:var(--yel);stroke:none}
 .truss .ibeam path{fill:var(--yel)}
-/* trust band */
-.trust{background:var(--yel);color:#141414}
-.trust .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;padding-top:24px;padding-bottom:24px}
-.trust p:first-child{font:700 clamp(32px,6vw,64px)/1 var(--cond);font-stretch:75%;text-transform:uppercase}
-.trust p:last-child{font-size:15px;font-weight:600}
-html[data-lang=ta] .trust p:first-child{font-size:clamp(26px,5vw,48px);line-height:1.35}
+/* why band (v3) is below */
 /* sections */
 .sec{padding:64px 0}
 .sec h2,.sec-t{font:700 clamp(40px,7vw,80px)/.95 var(--cond);font-stretch:75%;text-transform:uppercase;margin-bottom:30px}
@@ -120,12 +141,6 @@ html[data-lang=ta] .steps h3{font-size:19px;line-height:1.45}
 .steps p{color:var(--muted)}
 .cbox{display:grid;gap:30px;background:var(--panel);border-left:8px solid var(--yel);padding:30px 24px}
 .cbox h2{font:700 clamp(40px,6vw,72px)/.95 var(--cond);font-stretch:75%;text-transform:uppercase;margin-top:10px}
-.contact{display:grid;gap:18px}
-.contact dt{font:700 15px/1.2 var(--cond);font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;color:var(--yel);margin-bottom:4px}
-html[data-lang=ta] .contact dt{font-family:var(--body);font-size:15px}
-.contact dd{font-size:18px}
-.contact .tel{display:block;text-decoration:none;font:700 clamp(30px,5vw,42px)/1.15 var(--cond);font-stretch:75%;letter-spacing:.02em}
-.contact a:hover{color:var(--yel)}
 footer{border-top:1px solid var(--line);padding:26px 0 34px}
 .disc{font-size:14px;color:var(--muted);max-width:62em}
 .dock{background:#141414;border-top:3px solid var(--yel)}
@@ -144,17 +159,52 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
  .sec{padding:96px 0}
  .vdf .wrap{grid-template-columns:5fr 6fr;align-items:center;padding-top:80px;padding-bottom:80px;column-gap:56px}
  .vdf .steps{grid-column:1/-1}
- .cbox{grid-template-columns:5fr 7fr;padding:48px}.contact{grid-template-columns:1fr 1fr}.contact .c-row:first-child{grid-column:1/-1}}
+ .cbox{grid-template-columns:4fr 7fr;padding:48px;align-items:start}}
 @media(max-width:899px){.hero{min-height:calc(100svh - 68px - var(--top,120px))}.hp{top:34%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28%);mask-image:linear-gradient(180deg,transparent 0,#000 28%)}.hero .wrap{padding-top:22px;padding-bottom:64px}.hero h1{margin:10px 0 14px}.sub{font-size:17px}.quote{margin-top:18px}.btns{margin-top:22px}.btn{min-height:50px}}
 @media(max-width:420px){.btn{width:100%;justify-content:center}.brand .nm{font-size:18px}}
-@media(max-width:899px) and (max-height:700px){.hero .sub{display:none}.hero h1{margin-bottom:6px}.hero .wrap{padding-bottom:44px}html[data-lang=ta] .lbl{font-size:14px}}
+@media(max-width:899px) and (max-height:700px){.shade{background:linear-gradient(180deg,rgba(22,24,27,.97) 0,rgba(22,24,27,.95) 74%,rgba(22,24,27,.6) 86%,rgba(22,24,27,0) 100%)}.hero .wrap{padding-top:14px;padding-bottom:38px}.hero h1{margin:6px 0 10px}.quote{margin-top:12px}.btns{margin-top:14px}html[data-lang=ta] .lbl{font-size:14px}}
+/* v3 blocks */
+.jump{background:#141414;border-bottom:1px solid var(--line)}
+.jump a{border:1px solid var(--line);color:var(--text);font-family:var(--cond);font-stretch:75%;font-size:17px;letter-spacing:.08em;text-transform:uppercase}
+html[data-lang=ta] .jump a{font-family:var(--body);font-size:15px}
+.why{background:var(--yel);color:#141414}
+.why .wrap{padding-top:38px;padding-bottom:42px}
+.why-t{font:700 clamp(30px,4vw,44px)/1 var(--cond);font-stretch:75%;text-transform:uppercase;margin-bottom:22px}
+html[data-lang=ta] .why-t{font-size:clamp(24px,3.4vw,34px);line-height:1.4}
+.why-l{list-style:none;display:grid}
+.why-l li{border-top:4px solid #141414;padding:16px 0 20px}
+.why-l .big{font:700 clamp(40px,6vw,64px)/.95 var(--cond);font-stretch:75%;text-transform:uppercase}
+html[data-lang=ta] .why-l .big{font-size:clamp(28px,4vw,40px);line-height:1.35}
+.why-l li p:last-child{font-size:16px;font-weight:600;margin-top:10px;max-width:24em}
+.faq{gap:10px}
+.faq details{background:var(--panel);border-left:6px solid var(--yel)}
+.faq summary{padding:12px 20px;font:700 23px/1.15 var(--cond);font-stretch:75%;text-transform:uppercase;letter-spacing:.03em}
+html[data-lang=ta] .faq summary{font:700 17px/1.5 var(--body)}
+.faq summary:hover{color:var(--yel2)}
+.faq .pm{color:var(--yel)}
+.faq .a{padding:0 20px 20px;color:var(--muted)}
+.faq-wrap .lead{color:var(--muted);margin:-14px 0 28px;max-width:36em}
+.cbox .lead{color:var(--muted);margin-top:14px}
+.reach{gap:12px}
+.reach li{background:var(--bg);padding:18px 20px}
+.reach .n{font:700 42px/1 var(--cond);font-stretch:75%;color:var(--yel)}
+.reach h3{font:700 16px/1.2 var(--cond);font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;color:var(--yel)}
+html[data-lang=ta] .reach h3{font:700 15px/1.5 var(--body)}
+.reach .rt p{color:var(--muted);font-size:16px;margin-top:2px}
+.reach .go{color:var(--text);border-bottom:3px solid var(--yel)}
+.reach .go.tel{font:700 clamp(26px,4vw,32px)/1 var(--cond);font-stretch:75%;letter-spacing:.02em}
+.reach .go.mail{font-size:18px;font-weight:600}
+.reach .go:hover{color:var(--yel)}
+.reach .addr{font-size:18px}
+@media(min-width:700px){.why-l{grid-template-columns:repeat(3,1fr);gap:32px}}
+@media(min-width:900px){.faq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:start}.faq-wrap .lead{margin:0}}
 </style>
 </head>
 <body>
 <div class="demo" role="note"><span lang="en">Sample design made for Arctech Engineers. Not their official website.</span><span lang="ta">Arctech Engineers நிறுவனத்துக்காக உருவாக்கிய மாதிரி வடிவமைப்பு. இது அவர்களின் அதிகாரப்பூர்வ வலைத்தளம் அல்ல.</span></div>
 <header class="top"><div class="wrap hd">
 <a class="brand" href="#top"><span class="mk" aria-hidden="true">A</span><span class="nm">Arctech Engineers</span></a>
-<nav class="nav" aria-label="Sections"><a href="#services"><span lang="en">Services</span><span lang="ta">பணிகள்</span></a><a href="#vdf"><span>VDF</span></a><a href="#contact"><span lang="en">Contact</span><span lang="ta">தொடர்பு</span></a></nav>
+<nav class="nav" aria-label="Sections"><a href="#services"><span lang="en">Services</span><span lang="ta">பணிகள்</span></a><a href="#vdf"><span>VDF</span></a><a href="#faq"><span lang="en">Questions</span><span lang="ta">கேள்விகள்</span></a><a href="#contact"><span lang="en">Contact</span><span lang="ta">தொடர்பு</span></a></nav>
 <div class="lang" role="group" aria-label="Language / மொழி"><button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="ta" aria-pressed="false">தமிழ்</button></div>
 </div></header>
 <main id="top">
@@ -167,8 +217,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
 <div class="btns"><a class="btn primary" href="tel:+918825842851"><span lang="en">Call</span><span lang="ta">அழைக்க</span> <span class="num">+91 88258 42851</span></a><a class="btn" href="mailto:rammohansr@gmail.com"><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></a></div></div>
 </div>
 </div><p class="cap hcap"><span lang="en">Illustrative image, not a photo of this business</span><span lang="ta">மாதிரிப் படம், இந்த நிறுவனத்தின் புகைப்படம் அல்ல</span></p></section>
+<nav class="jump" aria-label="On this page / இந்தப் பக்கத்தில்"><div class="jump-in"><a href="#services"><span lang="en">Services</span><span lang="ta">பணிகள்</span></a><a href="#vdf"><span>VDF</span></a><a href="#faq"><span lang="en">Questions</span><span lang="ta">கேள்விகள்</span></a><a href="#contact"><span lang="en">Contact</span><span lang="ta">தொடர்பு</span></a></div></nav>
 <div class="haz" aria-hidden="true"></div>
-<div class="trust"><div class="wrap"><p><span lang="en">More than 25 years of experience</span><span lang="ta">25 ஆண்டுகளுக்கும் மேலான அனுபவம்</span></p><p><span lang="en">In their own words</span><span lang="ta">அவர்களின் சொந்த வார்த்தைகளில்</span></p></div></div>
+<section class="why" id="why"><div class="wrap"><h2 class="why-t"><span lang="en">Why Arctech</span><span lang="ta">ஏன் ஆர்க்டெக்?</span></h2><ul class="why-l"><li><p class="big"><span lang="en">25+ years</span><span lang="ta">25+ ஆண்டுகள்</span></p><p><span lang="en">More than 25 years of experience, in their own words.</span><span lang="ta">25 ஆண்டுகளுக்கும் மேலான அனுபவம், அவர்களின் சொந்த வார்த்தைகளில்.</span></p></li><li><p class="big"><span lang="en">5 services</span><span lang="ta">5 சேவைகள்</span></p><p><span lang="en">Structural and machinery fabrication, civil work, excavation and VDF flooring, all listed on their page.</span><span lang="ta">ஸ்ட்ரக்சரல், இயந்திர ஃபேப்ரிகேஷன், சிவில் பணிகள், அகழ்வுப் பணிகள், VDF தளம்: அனைத்தும் அவர்களின் பக்கத்தில் உள்ளன.</span></p></li><li><p class="big"><span lang="en">Civil + fabrication</span><span lang="ta">சிவில் + ஃபேப்ரிகேஷன்</span></p><p><span lang="en">“Civil Engineers &amp; Fabricators” is how their page describes them.</span><span lang="ta">“Civil Engineers &amp; Fabricators” என்றுதான் அவர்களின் பக்கம் அவர்களை அறிமுகப்படுத்துகிறது.</span></p></li></ul></div></section>
 <section class="sec" id="services"><div class="wrap">
 <h2><span lang="en">What they do</span><span lang="ta">அவர்கள் செய்யும் பணிகள்</span></h2>
 <div class="tiles"><article class="tile t1"><span class="no" aria-hidden="true">01</span><h3><span lang="en">Structural fabrication</span><span lang="ta">ஸ்ட்ரக்சரல் ஃபேப்ரிகேஷன்</span></h3><ul class="ticks"><li><span lang="en">Storage tanks</span><span lang="ta">சேமிப்புத் தொட்டிகள்</span></li><li><span lang="en">Toll booths</span><span lang="ta">டோல் பூத்கள்</span></li><li><span lang="en">Buildings</span><span lang="ta">கட்டடங்கள்</span></li></ul></article><article class="tile t2"><span class="no" aria-hidden="true">02</span><h3><span lang="en">Machinery fabrication</span><span lang="ta">இயந்திர ஃபேப்ரிகேஷன்</span></h3><ul class="ticks"><li><span lang="en">Sub-assemblies</span><span lang="ta">துணை அசெம்பிளிகள்</span></li><li><span lang="en">Spares</span><span lang="ta">உதிரி பாகங்கள்</span></li></ul></article><figure class="ph ph-fab"><img src="img/fabrication.jpg" width="1000" height="667" alt="An empty steel fabrication bay with red-primed trusses and I-beams under an overhead crane (illustrative image)" data-alt-ta="மேல்நிலை கிரேனின் கீழ் சிவப்பு பிரைமர் பூசிய ட்ரஸ்களும் I-பீம்களும் உள்ள காலியான ஸ்டீல் ஃபேப்ரிகேஷன் கூடம் (மாதிரிப் படம்)" loading="lazy" decoding="async"><figcaption class="cap"><span lang="en">Illustrative image, not a photo of this business</span><span lang="ta">மாதிரிப் படம், இந்த நிறுவனத்தின் புகைப்படம் அல்ல</span></figcaption></figure><article class="tile t3"><span class="no" aria-hidden="true">03</span><h3><span lang="en">Civil work</span><span lang="ta">சிவில் பணிகள்</span></h3><ul class="ticks"><li><span lang="en">Earthwork</span><span lang="ta">மண்வேலை</span></li><li><span lang="en">Tower foundations</span><span lang="ta">டவர் அடித்தளங்கள்</span></li><li><span lang="en">Equipment pads</span><span lang="ta">இயந்திரத் தளங்கள்</span></li><li><span lang="en">Gravel</span><span lang="ta">ஜல்லி</span></li><li><span lang="en">Fencing</span><span lang="ta">வேலி</span></li><li><span lang="en">Utility trenching</span><span lang="ta">குழாய், கேபிள் அகழிகள்</span></li></ul></article><article class="tile t4"><span class="no" aria-hidden="true">04</span><h3><span lang="en">Excavation</span><span lang="ta">அகழ்வுப் பணிகள்</span></h3><ul class="ticks"><li><span lang="en">Building footings</span><span lang="ta">கட்டட அடித்தளக் குழிகள்</span></li><li><span lang="en">Drainage</span><span lang="ta">வடிகால்</span></li><li><span lang="en">Directional boring</span><span lang="ta">திசைசார் துளையிடல்</span></li><li><span lang="en">Vacuum excavation</span><span lang="ta">வெற்றிட அகழ்வு</span></li></ul></article><article class="tile t5"><span class="no" aria-hidden="true">05</span><h3><span lang="en">VDF flooring</span><span lang="ta">VDF தளம்</span></h3><ul class="ticks"><li><span lang="en">Vacuum Dewatered Flooring</span><span lang="ta">வெற்றிட நீர்நீக்கத் தளம்</span></li></ul></article></div>
@@ -183,9 +234,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
 <figure class="ph ph-vdf"><img src="img/floor.jpg" width="1000" height="667" alt="A large empty factory hall with a smooth, polished concrete floor (illustrative image)" data-alt-ta="வழுவழுப்பான, பளபளக்கும் கான்கிரீட் தளம் கொண்ட பெரிய காலியான தொழிற்சாலைக் கூடம் (மாதிரிப் படம்)" loading="lazy" decoding="async"><figcaption class="cap"><span lang="en">Illustrative image, not a photo of this business</span><span lang="ta">மாதிரிப் படம், இந்த நிறுவனத்தின் புகைப்படம் அல்ல</span></figcaption></figure>
 <ol class="steps"><li><span class="n">1</span><h3><span lang="en">Pour and level</span><span lang="ta">ஊற்றிச் சமன் செய்தல்</span></h3><p><span lang="en">Concrete is poured and levelled.</span><span lang="ta">கான்கிரீட் ஊற்றப்பட்டுச் சமன் செய்யப்படுகிறது.</span></p></li><li><span class="n">2</span><h3><span lang="en">Vacuum dewater</span><span lang="ta">வெற்றிட நீர்நீக்கம்</span></h3><p><span lang="en">Mats go on top and a vacuum pump draws out the extra water.</span><span lang="ta">மேலே பாய்கள் விரிக்கப்பட்டு, வெற்றிடப் பம்ப் கூடுதல் நீரை உறிஞ்சுகிறது.</span></p></li><li><span class="n">3</span><h3><span lang="en">Float and trowel</span><span lang="ta">தேய்த்து மெருகூட்டுதல்</span></h3><p><span lang="en">The slab is power-floated and trowelled to a smooth finish.</span><span lang="ta">இயந்திரம் மூலம் தளம் தேய்க்கப்பட்டு மென்மையாக மெருகூட்டப்படுகிறது.</span></p></li></ol>
 </div></section>
+<section class="sec" id="faq"><div class="wrap faq-wrap">
+<div><h2><span lang="en">Common questions</span><span lang="ta">பொதுவான கேள்விகள்</span></h2><p class="lead"><span lang="en">Short answers, taken only from what their own page says.</span><span lang="ta">அவர்களின் சொந்தப் பக்கத்தில் உள்ளதை மட்டும் வைத்துச் சுருக்கமான பதில்கள்.</span></p></div>
+<div class="faq"><details><summary><span class="q"><span lang="en">What work do they take on?</span><span lang="ta">அவர்கள் என்ன பணிகளைச் செய்கிறார்கள்?</span></span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p><span lang="en">Structural fabrication, machinery fabrication, civil work, excavation and Vacuum Dewatered Flooring (VDF).</span><span lang="ta">ஸ்ட்ரக்சரல் ஃபேப்ரிகேஷன், இயந்திர ஃபேப்ரிகேஷன், சிவில் பணிகள், அகழ்வுப் பணிகள், வெற்றிட நீர்நீக்கத் தளம் (VDF).</span></p></div></details><details><summary><span class="q"><span lang="en">How much experience do they have?</span><span lang="ta">அவர்களுக்கு எவ்வளவு அனுபவம் உள்ளது?</span></span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p><span lang="en">Their page says: “More than 25 years of experience.”</span><span lang="ta">“25 ஆண்டுகளுக்கும் மேலான அனுபவம்” என்று அவர்களின் பக்கம் சொல்கிறது.</span></p></div></details><details><summary><span class="q"><span lang="en">What is the address?</span><span lang="ta">முகவரி என்ன?</span></span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p><span lang="en">No.2/649, Thottagiri Cross, Chamundi Nagar, Avalapalli Road, Hosur - 635109.</span><span lang="ta">முகவரி: No.2/649, Thottagiri Cross, Chamundi Nagar, Avalapalli Road, Hosur - 635109.</span></p></div></details><details><summary><span class="q"><span lang="en">How do I get in touch?</span><span lang="ta">எப்படித் தொடர்புகொள்வது?</span></span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p><span lang="en">Call +91 88258 42851 or +91 94432 18639, or email rammohansr@gmail.com.</span><span lang="ta">+91 88258 42851 அல்லது +91 94432 18639 எண்ணில் அழைக்கலாம், அல்லது rammohansr@gmail.com முகவரிக்கு மின்னஞ்சல் அனுப்பலாம்.</span></p></div></details></div>
+</div></section>
 <div class="haz" aria-hidden="true"></div>
 <section class="sec" id="contact"><div class="wrap">
-<div class="cbox"><div><p class="lbl"><span lang="en">Hosur</span><span lang="ta">ஓசூர்</span></p><h2><span lang="en">Talk to Arctech</span><span lang="ta">ஆர்க்டெக்கைத் தொடர்புகொள்ள</span></h2><div class="btns"><a class="btn primary" href="tel:+918825842851"><span lang="en">Call</span><span lang="ta">அழைக்க</span></a><a class="btn" href="mailto:rammohansr@gmail.com"><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></a></div></div><dl class="contact"><div class="c-row"><dt><span lang="en">Address</span><span lang="ta">முகவரி</span></dt><dd>No.2/649, Thottagiri Cross, Chamundi Nagar, Avalapalli Road, Hosur - 635109</dd></div><div class="c-row"><dt><span lang="en">Phone</span><span lang="ta">தொலைபேசி</span></dt><dd><a class="tel" href="tel:+918825842851">+91 88258 42851</a><a class="tel" href="tel:+919443218639">+91 94432 18639</a></dd></div><div class="c-row"><dt><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></dt><dd><a class="mail" href="mailto:rammohansr@gmail.com">rammohansr@gmail.com</a></dd></div></dl></div>
+<div class="cbox"><div><p class="lbl"><span lang="en">Hosur</span><span lang="ta">ஓசூர்</span></p><h2><span lang="en">Talk to Arctech</span><span lang="ta">ஆர்க்டெக்கைத் தொடர்புகொள்ள</span></h2><p class="lead"><span lang="en">Three ways to get in touch.</span><span lang="ta">தொடர்புகொள்ள மூன்று வழிகள்.</span></p></div><ol class="reach"><li><span class="n" aria-hidden="true">01</span><div class="rt"><h3><span lang="en">Phone</span><span lang="ta">தொலைபேசி</span></h3><p><span lang="en">Call either number.</span><span lang="ta">இரண்டில் ஏதாவது ஒரு எண்ணில் அழையுங்கள்.</span></p></div><div class="ra"><a class="go tel" href="tel:+918825842851">+91 88258 42851</a><a class="go tel" href="tel:+919443218639">+91 94432 18639</a></div></li><li><span class="n" aria-hidden="true">02</span><div class="rt"><h3><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></h3><p><span lang="en">Write to this address.</span><span lang="ta">இந்த முகவரிக்கு மின்னஞ்சல் அனுப்புங்கள்.</span></p></div><div class="ra"><a class="go mail" href="mailto:rammohansr@gmail.com">rammohansr@gmail.com</a></div></li><li><span class="n" aria-hidden="true">03</span><div class="rt"><h3><span lang="en">Address</span><span lang="ta">முகவரி</span></h3><p><span lang="en">Come in person to this address.</span><span lang="ta">இந்த முகவரிக்கு நேரில் வாருங்கள்.</span></p></div><div class="ra"><p class="addr">No.2/649, Thottagiri Cross, Chamundi Nagar, Avalapalli Road, Hosur - 635109</p></div></li></ol></div>
 </div></section>
 </main>
 <footer><div class="wrap"><p class="disc"><span lang="en">This page is a sample made without the business asking for it. It uses only facts from the business&#x27;s own public page (<span class="url">https://sites.google.com/site/arctechengineers/Home</span>), read on 14 Dec 2026. It is not their official website. Made with AI assistance.</span><span lang="ta">இந்தப் பக்கம் வணிகம் கேட்காமலேயே உருவாக்கிய மாதிரி. வணிகத்தின் சொந்தப் பொதுப் பக்கத்தில் (<span class="url">https://sites.google.com/site/arctechengineers/Home</span>) 14 டிசம்பர் 2026 அன்று பார்த்த தகவல்களை மட்டுமே இது பயன்படுத்துகிறது. இது அவர்களின் அதிகாரப்பூர்வ வலைத்தளம் அல்ல. AI உதவியுடன் உருவாக்கப்பட்டது.</span></p><p class="disc ill"><span lang="en">Illustrative image, not a photo of this business.</span><span lang="ta">மாதிரிப் படம், இந்த நிறுவனத்தின் புகைப்படம் அல்ல.</span></p></div></footer>
@@ -204,6 +259,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
  fit();window.addEventListener('resize',fit);
  var s=null;try{s=localStorage.getItem('lang')}catch(e){}
  if(s==='ta'||s==='en')set(s);
+ var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: no-preference)'):null;
+ if(mq&&mq.matches&&'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){for(var k=0;k<es.length;k++)if(es[k].isIntersecting){es[k].target.classList.add('in');io.unobserve(es[k].target)}});
+  var rv=document.querySelectorAll('main>section~section :is(.sec-h,h2,article,figure,details,.cbox,.vbox,.why li,.reach>li,.steps>li,.stages>li,.rlist>li)'),vh=window.innerHeight;
+  for(var j=0;j<rv.length;j++){var e=rv[j],p=e.parentElement;if(p.closest('.rv')||e.getBoundingClientRect().top<vh)continue;
+   p.rvn=(p.rvn||0)+1;e.style.transitionDelay=((p.rvn-1)%4*70)+'ms';e.classList.add('rv');io.observe(e)}
+ }
 })();
 </script>
 </body>
