@@ -1,171 +1,201 @@
 <!doctype html>
-<html lang="en" data-lang="en" data-kind="textile" data-layout="split">
+<html lang="en" data-lang="en" data-design="silk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahalakshmi Silks · Silk saree shop · Salem (sample design)</title>
 <meta name="description" content="Sample design for Mahalakshmi Silks, Silk saree shop in Salem. Not the official website.">
-<meta name="theme-color" content="#9f1239">
+<meta name="theme-color" content="#5a0f1f">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235a0f1f'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='18' fill='%23e2c77e'%3EM%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#fff8f9;--card:#ffffff;--ink:#2a0a14;--muted:#6e4652;--line:#f3d6dc;--brand:#9f1239;--brand2:#f59e0b;--soft:#ffe4e9;--radius:20px;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI","Nirmala UI","Noto Sans Tamil",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:76px;overflow-x:hidden}
-html[data-lang=ta] body{line-height:1.75}
-html[data-lang=en] [lang=ta]{display:none}
-html[data-lang=ta] [lang=en]{display:none}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1040px;margin:0 auto;padding-left:16px;padding-right:16px}
-.demo{background:#fff7e6;color:#6b4000;font-size:13px;font-weight:600;text-align:center;padding:7px 16px;border-bottom:1px solid #f0d9a8}
-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;min-width:0;font-size:15px}
-.logo svg{flex:none;width:34px;height:34px}
-.logo span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card);flex:none}
-.lang button{border:0;background:none;padding:8px 12px;font:inherit;font-weight:600;font-size:14px;line-height:1;color:var(--ink);cursor:pointer;min-height:40px;min-width:44px}
-.lang button[aria-pressed=true]{background:var(--brand);color:#fff}
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-.herobg{position:relative}
-.hero{padding-top:26px;padding-bottom:26px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
-.hero>div{min-width:0}
-.kicker{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--brand);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:12px}
-h1{font-size:clamp(30px,8.5vw,52px);line-height:1.1;letter-spacing:-.5px;overflow-wrap:break-word}
-html[data-lang=ta] h1{line-height:1.25;letter-spacing:0}
-.sub{color:var(--muted);margin-top:12px;font-size:17px;max-width:560px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;list-style:none}
-.facts li{color:var(--ink);display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 11px;font-size:14px}
-.facts svg{width:16px;height:16px;color:var(--brand);flex:none}
-.rating{display:flex;align-items:center;gap:12px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;width:max-content;max-width:100%;box-shadow:var(--shadow)}
-.rating b{font-size:28px;line-height:1}
-.stars{color:#b45309;letter-spacing:1px}
-.rating small{color:var(--muted);font-size:13px;display:block;line-height:1.35}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-weight:700;font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
-.btn svg{width:20px;height:20px;flex:none}
-.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
-.btn.tbd{border-style:dashed;color:#6b4000;background:#fff7e6;border-color:#c99a3b;cursor:not-allowed}
-.btn.tbd .ph{font-size:.78em;padding:0 5px}
-.art{display:flex;justify-content:center}
-.art svg{width:min(240px,62vw);height:auto}
-section{padding:28px 0}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin-bottom:4px}
-html[data-lang=ta] .eyebrow{letter-spacing:0;text-transform:none}
-h2{font-size:clamp(22px,5.5vw,28px);margin-bottom:6px;line-height:1.3}
-.lead{color:var(--muted);margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
-.card .ic{width:44px;height:44px;border-radius:13px;background:var(--soft);display:grid;place-items:center;margin-bottom:10px;color:var(--brand)}
-.card .ic svg{width:22px;height:22px}
-.card h3{font-size:17px;margin-bottom:4px;line-height:1.35}
-.card p{color:var(--muted);font-size:15px}
-.ph{background:#fff7e6;color:#6b4000;border:1px dashed #c99a3b;border-radius:8px;padding:1px 7px;font-size:.9em;display:inline-block;line-height:1.5;max-width:100%;overflow-wrap:break-word}
-.card.tbd{border-style:dashed;background:#fffdf8}
-.tips{list-style:none;display:grid;gap:10px;counter-reset:tip}
-.tips li{counter-increment:tip;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.tips li::before{content:counter(tip);width:38px;height:38px;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center}
-.note{color:var(--muted);font-size:13px;margin-top:10px}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
-.shot{min-width:0;overflow-wrap:break-word}
-html[data-lang=ta] .shots{grid-template-columns:1fr}
-.shot>*{max-width:100%}
-.shot{aspect-ratio:4/3;border:2px dashed #c99a3b;border-radius:16px;background:#fffdf8;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;padding:10px;color:#6b4000;font-size:14px;font-weight:600}
-.shot.has{border:0;padding:0;overflow:hidden}
-.shot img{width:100%;height:100%;object-fit:cover}
-.two{display:grid;gap:12px}
-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px;margin-top:6px}
-dt{font-weight:700}
-dd{overflow-wrap:break-word;min-width:0}
-footer{border-top:1px solid var(--line);padding:22px 0 12px;color:var(--muted);font-size:13px}
-footer p{margin-bottom:8px}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
-.dock .btn{padding:8px 4px;font-size:13px;min-height:48px;flex-direction:column;gap:2px;border-radius:12px}
-.dock .btn .ph{display:none}
-
-/* layout: center (mother & child, hearing) */
-html[data-layout=center] .hero{text-align:center;justify-items:stretch}
-html[data-layout=center] .rating{margin-left:auto;margin-right:auto}
-html[data-layout=center] .hero .art{order:-1}
-html[data-layout=center] .hero .art svg{width:min(150px,40vw)}
-html[data-layout=center] .sub{margin-left:auto;margin-right:auto}
-html[data-layout=center] .cta,html[data-layout=center] .facts{justify-content:center}
-html[data-layout=center] .herobg{background:radial-gradient(ellipse at 50% 0,var(--soft),transparent 70%)}
-/* layout: panel (scans, diabetes) */
-html[data-layout=panel] .herobg{background:var(--soft);border-bottom:1px solid var(--line)}
-html[data-layout=panel] .facts li{background:rgba(255,255,255,.75)}
-/* layout: bold (gym) */
-html[data-layout=bold] header{background:var(--ink);border-bottom-color:rgba(255,255,255,.12);color:#fff}
-html[data-layout=bold] .lang{background:transparent;border-color:rgba(255,255,255,.3)}
-html[data-layout=bold] .lang button{color:#fff}
-html[data-layout=bold] .herobg{background:var(--ink);color:#fff;overflow:hidden}
-html[data-layout=bold] .herobg::after{content:"";position:absolute;right:-120px;top:-80px;width:420px;height:420px;border-radius:50%;background:var(--brand);opacity:.18}
-html[data-layout=bold] .hero{position:relative;z-index:1}
-html[data-layout=bold] h1{text-transform:uppercase;letter-spacing:.5px}
-html[data-layout=bold] .sub{color:#d6d3d1}
-html[data-layout=bold] .kicker{background:var(--brand);color:#fff}
-html[data-layout=bold] .rating{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);box-shadow:none}
-html[data-layout=bold] .rating small{color:#d6d3d1}
-html[data-layout=bold] .stars{color:#fbbf24}
-html[data-layout=bold] .hero .btn:not(.primary):not(.tbd){background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
-html[data-layout=bold] .tips li::before{background:var(--ink)}
-html[data-layout=bold] .art svg>rect:first-child,html[data-layout=bold] .art svg>circle:first-child{fill:#fff;fill-opacity:.07}
-
-@media(min-width:760px){
- body{padding-bottom:0}
- .dock{display:none}
- .hero{grid-template-columns:1.3fr 1fr;align-items:center;padding-top:46px;padding-bottom:46px}
- .art svg{width:100%;max-width:320px}
- html[data-layout=reverse] .hero{grid-template-columns:1fr 1.3fr}
- html[data-layout=reverse] .hero .art{order:-1}
- html[data-layout=center] .hero{grid-template-columns:1fr;padding-top:34px}
- html[data-layout=center] .hero .art svg{width:130px}
- .two{grid-template-columns:1fr 1fr}
- .tips{grid-template-columns:repeat(3,1fr)}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html[data-lang=en] span[lang=ta],html[data-lang=ta] span[lang=en]{display:none}
+html[data-lang=ta] body{line-height:1.7}
+html[data-lang=ta] :is(h1,h2,h3,h4,p,li,dt,dd,a,span,div,small,strong,b,button,blockquote,figcaption){letter-spacing:0!important;text-transform:none!important;font-style:normal!important}
+html[data-lang=ta] :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:normal;hyphens:none}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit}
+.mail,.url{overflow-wrap:anywhere}
+.num{white-space:nowrap}
+.lang{display:flex;flex:none}
+.lang button{cursor:pointer;min-height:40px;min-width:44px;padding:8px 12px;line-height:1}
+.demo{text-align:center;font-size:13px;line-height:1.45;padding:7px 16px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.dock a{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;font-weight:700;font-size:16px}
+body{padding-bottom:76px}
+@media(min-width:900px){.dock{display:none}body{padding-bottom:0}}
+@media(max-width:899px){main>section:first-of-type .btns a.btn:not(.primary){display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.dock,.lang{display:none}body{padding:0}}
-.dock{grid-template-columns:repeat(2,1fr)}
-@media(max-width:480px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:8px}dt:first-child{margin-top:0}}
+.disc+.disc{margin-top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:root{--maroon:#5b0f20;--maroon2:#78182d;--maroon-d:#3a0812;--gold:#c9a24a;--gold2:#e6cc86;--ivory:#fbf5e8;--ivory2:#f3e8d0;--ink:#3a0b16;--muted:#6a3f47;--rani:#9e1f45;--raise:#962f45;
+--serif:"Sitka Display","Palatino Linotype","Book Antiqua",Georgia,"Noto Serif Tamil","Noto Sans Tamil","Nirmala UI","Latha","Tamil Sangam MN",serif;--body:Constantia,Georgia,"Times New Roman","Noto Serif Tamil","Noto Sans Tamil","Nirmala UI","Latha","Tamil Sangam MN",serif}
+body{background:var(--ivory);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75}
+html[data-lang=ta] body{font-size:17px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.demo{background:var(--maroon-d);color:var(--gold2)}
+.top{position:sticky;top:0;z-index:30;background:var(--maroon);color:var(--ivory);border-bottom:1px solid rgba(201,162,74,.5)}
+.hd{display:flex;align-items:center;gap:16px;min-height:66px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;min-width:0}
+.brand .mk{flex:none;width:30px;height:30px;transform:rotate(45deg);border:2px solid var(--gold);display:grid;place-items:center}
+.brand .mk i{width:10px;height:10px;background:var(--gold)}
+.brand .nm{font:600 21px/1.15 var(--serif);letter-spacing:.01em}
+.nav{display:none;gap:30px}
+.nav a{font:400 17px/1 var(--serif);text-decoration:none;padding:10px 0;color:var(--gold2);border-bottom:1px solid transparent}
+.nav a:hover{border-color:var(--gold2)}
+.lang{border:1px solid var(--gold);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--ivory);font-weight:700;font-size:14px;font-family:system-ui,"Nirmala UI",sans-serif}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--maroon-d)}
+.zari{display:block;width:100%;height:30px}
+.zari .zb{fill:var(--gold)}.zari .zd{fill:var(--maroon2)}.zari .zc{fill:var(--gold2)}.zari .zl{stroke:var(--maroon-d);stroke-width:2}
+/* hero */
+.hero{background:var(--maroon);color:var(--ivory);display:flex;flex-direction:column}
+.stage{position:relative;flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:calc(100svh - 68px - var(--top,120px) - 60px)}
+.hp,.hp img{position:absolute;inset:0;width:100%;height:100%}
+.hp img{object-fit:cover;object-position:50% 80%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,8,18,.97) 0,rgba(58,8,18,.95) 56%,rgba(58,8,18,.68) 70%,rgba(58,8,18,.1) 86%,rgba(58,8,18,0) 100%)}
+.hero .wrap{position:relative;width:100%;display:grid;gap:18px;padding-top:26px;padding-bottom:60px;text-align:center}
+@media(max-width:899px){.hp{top:36%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28%);mask-image:linear-gradient(180deg,transparent 0,#000 28%)}}
+.cap{font:13px/1.45 system-ui,"Segoe UI","Nirmala UI",sans-serif;color:var(--muted);margin-top:10px}
+.hcap{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:10px;margin:0;white-space:nowrap;background:rgba(58,8,18,.88);color:#f1e3d6;border:1px solid rgba(201,162,74,.6);border-radius:999px;padding:3px 12px;font-size:12px}
+.place{font:italic 400 18px/1.5 var(--serif);color:var(--gold2)}
+.hero h1{font:500 clamp(46px,13vw,104px)/1 var(--serif);letter-spacing:-.01em;margin:10px 0 18px}
+.tag{margin:0 auto;max-width:30em}
+.tag blockquote{font:italic 400 clamp(24px,3.6vw,34px)/1.3 var(--serif);color:var(--gold2)}
+.tag figcaption{font-size:15px;color:#e8d6c8;margin-top:4px}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto}
+.orn::before,.orn::after{content:"";width:70px;height:1px;background:var(--gold)}
+.orn i{width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
+.hero .sub{font-size:19px;color:#f1e3d6}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:12px 28px;border-radius:999px;text-decoration:none;font:600 17px/1 system-ui,"Segoe UI","Nirmala UI",sans-serif;border:1px solid var(--gold);color:var(--gold2)}
+.btn.primary{background:var(--gold);color:var(--maroon-d)}
+.btn.primary:hover{background:var(--gold2)}
+.btn:not(.primary):hover{background:rgba(201,162,74,.12)}
+.btn .num{font-weight:500}
+.motif{width:100%;height:auto}
+.motif .arch{fill:none;stroke:var(--gold);stroke-width:3}.motif .arch2{fill:none;stroke:var(--gold);stroke-width:1.2;opacity:.7}
+.motif .qu{stroke:var(--gold);stroke-width:2}.motif .eye{fill:var(--gold)}.motif .eye2{fill:var(--maroon-d)}.motif .dotg{fill:var(--gold2)}
+.motif .ele>*{fill:var(--gold)}.motif .ele .trunk{fill:none;stroke:var(--gold);stroke-width:20;stroke-linecap:round}
+.motif .ele .tail{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round}
+.motif .ear{fill:#a98236}.motif .cloth{fill:var(--maroon2);stroke:var(--gold2);stroke-width:2}.motif .clothz{fill:none;stroke:var(--gold2);stroke-width:2}
+.motif .clothd{fill:none;stroke:var(--gold2);stroke-width:2}.motif .tusk{fill:none;stroke:var(--ivory);stroke-width:6;stroke-linecap:round}.motif .eyeE{fill:var(--maroon-d)}
+.motif .pea>*{fill:var(--gold)}.motif .pea .neck{fill:none;stroke:var(--gold);stroke-width:16;stroke-linecap:round}
+.motif .pea .crest{fill:none;stroke:var(--gold);stroke-width:2}.motif .pea .leg{fill:none;stroke:var(--gold);stroke-width:4}
+.motif .lotus path{fill:var(--gold2)}.motif .ground{stroke:var(--gold);stroke-width:2}
+/* collection */
+.sec{padding:72px 0}
+.sec-h{text-align:center;max-width:40em;margin:0 auto 40px}
+.sec-h h2{font:500 clamp(36px,6vw,58px)/1.1 var(--serif);color:var(--maroon)}
+html[data-lang=ta] .sec-h h2,html[data-lang=ta] .visit h2{font-size:clamp(28px,4.6vw,44px);line-height:1.4}
+.sec-h p{color:var(--muted);margin-top:12px}
+.colls{display:grid;gap:30px}
+.coll{background:#fffdf7;border:1px solid #e2cfa4;padding:12px 12px 26px}
+.swatch{aspect-ratio:4/3;overflow:hidden;outline:1px solid var(--gold);outline-offset:-6px;position:relative}
+.swatch svg{width:100%;height:100%}
+.swatch::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 40%,rgba(0,0,0,.12))}
+.sw1 svg,.sw2 svg,.sw3 svg{--maroon:#5b0f20;--maroon2:#78182d}
+.coll-txt{padding:22px 14px 0;text-align:center}
+.coll h3{font:500 clamp(27px,3vw,32px)/1.2 var(--serif);color:var(--maroon)}
+.coll p{color:var(--muted);font-size:17px;margin-top:8px}
+.visit{background:var(--ivory2)}
+.vbox{background:#fffdf7;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px;margin:6px;padding:40px 22px;display:grid;gap:30px;text-align:center;justify-items:center}
+.vbox .lead{margin-left:auto;margin-right:auto}
+.vbox .orn{margin:4px auto}
+.visit h2{font:500 clamp(36px,5.4vw,54px)/1.1 var(--serif);color:var(--maroon)}
+.visit .lead{color:var(--muted);margin-top:12px;max-width:26em}
+.vgrid{display:grid;gap:34px;align-items:center}
+.ph{margin:0 auto;max-width:420px;width:100%;text-align:center}
+.ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 0 0/42% 42% 0 0;outline:1px solid var(--gold);outline-offset:6px}
+.ph .cap{margin-top:16px}
+.visit .btns{justify-content:center}
+.visit .btn{color:var(--maroon);border-color:var(--maroon)}
+.visit .btn.primary{background:var(--maroon);color:var(--ivory);border-color:var(--maroon)}
+.visit .btn.primary:hover{background:var(--maroon2)}
+.contact{display:grid;gap:20px}
+.contact dt{font:italic 400 16px/1.4 var(--serif);color:var(--muted)}
+.contact dd{font:400 21px/1.5 var(--serif)}
+.contact .tel{display:block;text-decoration:none}
+.contact .mail{font-size:17px;font-family:var(--body)}
+@media(min-width:420px){.contact .mail{font-size:19px}}
+.contact a:hover{color:var(--rani)}
+footer{background:var(--maroon-d);color:#e9d8cc;padding:0 0 36px}
+.disc{font-size:15px;max-width:62em}
+.dock{background:var(--maroon-d);border-top:1px solid var(--gold)}
+.dock a{border-radius:999px;font-family:system-ui,"Segoe UI","Nirmala UI",sans-serif}
+.dock .d-call{background:var(--gold);color:var(--maroon-d)}
+.dock .d-mail{border:1px solid var(--gold);color:var(--gold2)}
+@media(min-width:700px){.colls{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.wrap{padding:0 40px}.nav{display:flex}
+ .stage{min-height:min(calc(100vh - 160px),640px);justify-content:center}
+ .shade{background:radial-gradient(ellipse 40% 80% at 50% 50%,rgba(58,8,18,.94) 0,rgba(58,8,18,.9) 60%,rgba(58,8,18,.55) 85%,rgba(58,8,18,.35) 100%)}
+ .hp img{object-position:50% 55%}
+ .hero .wrap{max-width:760px;padding-top:56px;padding-bottom:64px}
+ .vgrid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px}
+ .hero h1{font-size:clamp(64px,6.6vw,96px)}
+ .hero .copy{align-self:center}
+ .sec{padding:96px 0}
+ .vbox{padding:56px 48px}.contact{grid-template-columns:auto auto;gap:20px 56px;justify-content:center}.contact .c-row:first-child{grid-column:1/-1}}
+@media(max-width:899px){body{padding-bottom:0}footer{padding-bottom:112px}}
+@media(max-width:420px){.btn{width:100%;justify-content:center}.brand .nm{font-size:19px}}
+@media(max-width:899px) and (max-height:700px){.hero .sub,.hero .orn{display:none}.hero .wrap{padding-bottom:44px}.hero h1{margin-bottom:10px}}
 </style>
 </head>
 <body>
 <div class="demo" role="note"><span lang="en">Sample design made for Mahalakshmi Silks. Not their official website.</span><span lang="ta">Mahalakshmi Silks நிறுவனத்துக்காக உருவாக்கிய மாதிரி வடிவமைப்பு. இது அவர்களின் அதிகாரப்பூர்வ வலைத்தளம் அல்ல.</span></div>
-<header><div class="wrap bar">
- <div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="var(--brand)"/><text x="18" y="24" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">M</text></svg><span class="n"><span>Mahalakshmi Silks</span></span></div>
- <div class="lang" role="group" aria-label="Language / மொழி">
-  <button type="button" data-set="en" aria-pressed="true">EN</button>
-  <button type="button" data-set="ta" aria-pressed="false">தமிழ்</button>
- </div>
+<header class="top"><div class="wrap hd">
+<a class="brand" href="#top"><span class="mk" aria-hidden="true"><i></i></span><span class="nm">Mahalakshmi Silks</span></a>
+<nav class="nav" aria-label="Sections"><a href="#collection"><span lang="en">Collection</span><span lang="ta">தொகுப்பு</span></a><a href="#visit"><span lang="en">Visit</span><span lang="ta">வருகை</span></a></nav>
+<div class="lang" role="group" aria-label="Language / மொழி"><button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="ta" aria-pressed="false">தமிழ்</button></div>
 </div></header>
-<main>
-<div class="herobg"><div class="wrap hero">
- <div>
-  <span class="kicker"><span lang="en">Silk saree shop</span><span lang="ta">பட்டுப் புடவைக் கடை</span></span>
-  <h1><span>Mahalakshmi Silks</span></h1>
-  <p class="sub"><span lang="en">Salem · Call or email us in one tap.</span><span lang="ta">சேலம் · ஒரே தொடுதலில் அழைக்கலாம் அல்லது மின்னஞ்சல் அனுப்பலாம்.</span></p>
-  <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>22-a, Rangi Street, Gugai, Salem - 636006</span></li></ul>
-  <div class="cta"><a class="btn primary" href="tel:+919843166777"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span lang="en">Call</span><span lang="ta">அழைக்க</span></a><a class="btn" href="mailto:mahalakshmisilks14@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></a></div>
- </div>
- <div class="art" aria-hidden="true"><svg viewBox="0 0 300 260" focusable="false"><circle cx="150" cy="130" r="112" fill="var(--soft)"/><g stroke="var(--ink)" stroke-width="3"><rect x="70" y="150" width="160" height="40" rx="8" fill="var(--brand)"/><rect x="80" y="110" width="140" height="40" rx="8" fill="var(--brand2)"/><rect x="90" y="70" width="120" height="40" rx="8" fill="#fff"/></g><path d="M70 180h160M80 140h140M90 100h120" stroke="#fff" stroke-width="3" stroke-dasharray="6 6" opacity=".9"/><path d="M90 100h120" stroke="var(--brand)" stroke-width="3" stroke-dasharray="6 6"/></svg></div>
-</div></div>
-<div class="wrap">
-<section id="services"><p class="eyebrow"><span lang="en">Silk saree shop</span><span lang="ta">பட்டுப் புடவைக் கடை</span></p><h2><span lang="en">Collections</span><span lang="ta">கலெக்ஷன்கள்</span></h2><div class="grid"><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v4H4zM4 13h16v4H4z"/><path d="M4 9h16M4 15h16"/></svg></div><h3><span>Samyuktha Butta</span></h3><p><span lang="en">Silk saree style from the shop&#x27;s collection.</span><span lang="ta">கடையின் தொகுப்பில் உள்ள பட்டுப் புடவை ரகம்.</span></p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v4H4zM4 13h16v4H4z"/><path d="M4 9h16M4 15h16"/></svg></div><h3><span>Abinaya</span></h3><p><span lang="en">Silk saree style from the shop&#x27;s collection.</span><span lang="ta">கடையின் தொகுப்பில் உள்ள பட்டுப் புடவை ரகம்.</span></p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v4H4zM4 13h16v4H4z"/><path d="M4 9h16M4 15h16"/></svg></div><h3><span>Elephant Peacock Embose</span></h3><p><span lang="en">Silk saree style from the shop&#x27;s collection.</span><span lang="ta">கடையின் தொகுப்பில் உள்ள பட்டுப் புடவை ரகம்.</span></p></div></div></section>
-<section id="find"><div class="card"><h2><span lang="en">Find us</span><span lang="ta">எங்களை வந்தடைய</span></h2><dl><dt><span lang="en">Address</span><span lang="ta">முகவரி</span></dt><dd>22-a, Rangi Street, Gugai, Salem - 636006</dd><dt><span lang="en">Phone</span><span lang="ta">தொலைபேசி</span></dt><dd><a href="tel:+919843166777">+91 98431 66777</a></dd><dt><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></dt><dd><a href="mailto:mahalakshmisilks14@gmail.com">mahalakshmisilks14@gmail.com</a></dd></dl></div></section>
+<main id="top">
+<section class="hero"><svg class="zari" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="zp1" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" class="zb"/><path class="zd" d="M17 5L29 17L17 29L5 17Z"/><circle class="zc" cx="17" cy="17" r="3.5"/><path class="zl" d="M0 1.5H34M0 32.5H34"/></pattern></defs><rect width="1200" height="34" fill="url(#zp1)"/></svg><div class="stage"><picture class="hp"><source media="(max-width:899px)" srcset="img/hero-800.jpg" width="800" height="1067"><img src="img/hero.jpg" width="1600" height="900" alt="Folded silk sarees in maroon and green with gold zari borders, stacked on a shop shelf (illustrative image)" data-alt-ta="கடை அலமாரியில் அடுக்கி வைக்கப்பட்ட, தங்க ஜரி பார்டர் கொண்ட மெரூன், பச்சை நிறப் பட்டுப் புடவைகள் (மாதிரிப் படம்)" fetchpriority="high"></picture><div class="shade" aria-hidden="true"></div><div class="wrap">
+<div class="copy">
+<p class="place"><span lang="en">Salem</span><span lang="ta">சேலம்</span></p>
+<h1>Mahalakshmi Silks</h1>
+<figure class="tag"><blockquote><span>“Fashion Meets Culture”</span></blockquote><figcaption><span lang="en">the shop&#x27;s own words</span><span lang="ta">கடையின் சொந்த வாசகம்</span></figcaption></figure>
+<div class="orn" aria-hidden="true"><i></i></div>
+<p class="sub"><span lang="en">Silk sarees at Rangi Street, Gugai, Salem.</span><span lang="ta">சேலம், குகை, ரங்கி தெருவில் பட்டுப் புடவைகள்.</span></p>
+<div class="btns"><a class="btn primary" href="tel:+919843166777"><span lang="en">Call</span><span lang="ta">அழைக்க</span> <span class="num">+91 98431 66777</span></a><a class="btn" href="mailto:mahalakshmisilks14@gmail.com"><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></a></div>
 </div>
+</div><p class="cap hcap"><span lang="en">Illustrative image, not a photo of this business</span><span lang="ta">மாதிரிப் படம், இந்த நிறுவனத்தின் புகைப்படம் அல்ல</span></p></div><svg class="zari" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="zp2" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" class="zb"/><path class="zd" d="M17 5L29 17L17 29L5 17Z"/><circle class="zc" cx="17" cy="17" r="3.5"/><path class="zl" d="M0 1.5H34M0 32.5H34"/></pattern></defs><rect width="1200" height="34" fill="url(#zp2)"/></svg></section>
+<section class="sec" id="collection"><div class="wrap">
+<div class="sec-h"><h2><span lang="en">From the collection</span><span lang="ta">தொகுப்பிலிருந்து</span></h2><p><span lang="en">Three sarees named on the shop&#x27;s page. Visit or call to see the colours in person.</span><span lang="ta">கடையின் பக்கத்தில் உள்ள மூன்று புடவைகள். நிறங்களை நேரில் பார்க்கக் கடைக்கு வாருங்கள் அல்லது அழையுங்கள்.</span></p></div>
+<div class="colls"><article class="coll"><div class="swatch sw1" aria-hidden="true"><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><defs><pattern id="wB" width="50" height="50" patternUnits="userSpaceOnUse">
+<rect width="50" height="50" fill="var(--maroon)"/><path d="M12 22c0-7 9-10 11-3 2 6-5 9-8 15-1-5-3-7-3-12z" fill="var(--gold)"/><path d="M37 46c0-6 8-9 10-3 2 5-4 8-7 13-1-4-3-6-3-10z" fill="var(--gold)" opacity=".8"/></pattern>
+<pattern id="wBb" width="24" height="40" patternUnits="userSpaceOnUse"><rect width="24" height="40" fill="var(--gold)"/><path d="M0 20L12 6L24 20L12 34Z" fill="var(--maroon2)"/></pattern></defs>
+<rect width="300" height="220" fill="url(#wB)"/><rect y="170" width="300" height="50" fill="url(#wBb)"/><path d="M0 168H300M0 176H300" stroke="var(--gold2)" stroke-width="2"/></svg></div><div class="coll-txt"><h3>Samyuktha Butta</h3><p><span lang="en">Butta are small motifs woven all over the body of a saree.</span><span lang="ta">புடவையின் உடல் முழுவதும் நெய்யப்படும் சிறிய உருவங்களே புட்டா.</span></p></div></article><article class="coll"><div class="swatch sw2" aria-hidden="true"><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><defs><pattern id="wK" width="44" height="44" patternUnits="userSpaceOnUse">
+<rect width="44" height="44" fill="var(--rani)"/><path d="M0 0H44V4H0ZM0 22H44V24H0ZM0 0V44H4V0ZM22 0V44H24V0Z" fill="var(--gold)" opacity=".85"/><circle cx="12" cy="12" r="2.5" fill="var(--ivory)"/><circle cx="34" cy="34" r="2.5" fill="var(--ivory)"/></pattern></defs>
+<rect width="300" height="220" fill="url(#wK)"/><rect x="0" y="0" width="64" height="220" fill="var(--maroon)"/><path d="M64 0V220M72 0V220M80 0V220" stroke="var(--gold)" stroke-width="3"/>
+<path d="M20 20l12 12-12 12-12-12zM20 90l12 12-12 12-12-12zM20 160l12 12-12 12-12-12z" fill="var(--gold)"/></svg></div><div class="coll-txt"><h3>Abinaya</h3><p><span lang="en">A saree from the shop&#x27;s collection, shown here by name only.</span><span lang="ta">கடையின் தொகுப்பில் உள்ள ஒரு புடவை; இங்கு பெயர் மட்டும் தரப்பட்டுள்ளது.</span></p></div></article><article class="coll"><div class="swatch sw3" aria-hidden="true"><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><defs><pattern id="wE" width="100" height="74" patternUnits="userSpaceOnUse">
+<rect width="100" height="74" fill="var(--maroon2)"/>
+<g fill="var(--raise)"><ellipse cx="26" cy="30" rx="16" ry="11"/><circle cx="42" cy="24" r="8"/><path d="M48 26q6 6 4 16" stroke="var(--raise)" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="14" y="36" width="5" height="11"/><rect x="31" y="36" width="5" height="11"/></g>
+<g fill="var(--gold)" opacity=".9"><path d="M74 66q-10-18 2-30 10 12 0 30z"/><circle cx="76" cy="31" r="3.5"/><path d="M66 60q-8-10-4-24M84 58q8-10 6-24" stroke="var(--gold)" stroke-width="2" fill="none"/></g></pattern></defs>
+<rect width="300" height="220" fill="url(#wE)"/></svg></div><div class="coll-txt"><h3>Elephant Peacock Embose</h3><p><span lang="en">Elephant and peacock motifs, both long used as designs in silk weaving.</span><span lang="ta">யானை, மயில் உருவங்கள்: பட்டு நெசவில் நீண்ட காலமாகப் பயன்படும் வடிவங்கள்.</span></p></div></article></div>
+</div></section>
+<section class="sec visit" id="visit"><div class="wrap">
+<div class="vgrid"><figure class="ph ph-visit"><img src="img/zari.jpg" width="800" height="1000" alt="Close-up of a gold zari band woven into maroon silk (illustrative image)" data-alt-ta="மெரூன் பட்டில் நெய்த தங்க ஜரிக் கோட்டின் நெருக்கமான தோற்றம் (மாதிரிப் படம்)" loading="lazy" decoding="async"><figcaption class="cap"><span lang="en">Illustrative image, not a photo of this business</span><span lang="ta">மாதிரிப் படம், இந்த நிறுவனத்தின் புகைப்படம் அல்ல</span></figcaption></figure><div class="vbox"><div><h2><span lang="en">Visit the shop</span><span lang="ta">கடைக்கு வாருங்கள்</span></h2><p class="lead"><span lang="en">Call ahead or write to the shop, then come and see the sarees.</span><span lang="ta">முன்பே அழையுங்கள் அல்லது மின்னஞ்சல் அனுப்புங்கள்; பிறகு நேரில் வந்து புடவைகளைப் பாருங்கள்.</span></p></div><div class="orn" aria-hidden="true"><i></i></div><dl class="contact"><div class="c-row"><dt><span lang="en">Address</span><span lang="ta">முகவரி</span></dt><dd>22-a, Rangi Street, Gugai, Salem - 636006</dd></div><div class="c-row"><dt><span lang="en">Phone</span><span lang="ta">தொலைபேசி</span></dt><dd><a class="tel" href="tel:+919843166777">+91 98431 66777</a></dd></div><div class="c-row"><dt><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></dt><dd><a class="mail" href="mailto:mahalakshmisilks14@gmail.com">mahalakshmisilks14@gmail.com</a></dd></div></dl><div class="btns"><a class="btn primary" href="tel:+919843166777"><span lang="en">Call</span><span lang="ta">அழைக்க</span></a><a class="btn" href="mailto:mahalakshmisilks14@gmail.com"><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></a></div></div></div>
+</div></section>
 </main>
-<footer><div class="wrap">
- 
- <p><span lang="en">This page is a sample made without the business asking for it. It uses only facts from the business&#x27;s own public page (https://mahalakshmisilks.wixsite.com/website), read on 14 Dec 2026. It is not their official website. Made with AI assistance.</span><span lang="ta">இந்தப் பக்கம் வணிகம் கேட்காமலேயே உருவாக்கிய மாதிரி. வணிகத்தின் சொந்தப் பொதுப் பக்கத்தில் (https://mahalakshmisilks.wixsite.com/website) 14 டிசம்பர் 2026 அன்று பார்த்த தகவல்களை மட்டுமே இது பயன்படுத்துகிறது. இது அவர்களின் அதிகாரப்பூர்வ வலைத்தளம் அல்ல. AI உதவியுடன் உருவாக்கப்பட்டது.</span></p>
-</div></footer>
-<nav class="dock" aria-label="Contact"><a class="btn primary" href="tel:+919843166777"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span lang="en">Call</span><span lang="ta">அழைக்க</span></a><a class="btn" href="mailto:mahalakshmisilks14@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></a></nav>
+<footer><svg class="zari" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="zp3" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" class="zb"/><path class="zd" d="M17 5L29 17L17 29L5 17Z"/><circle class="zc" cx="17" cy="17" r="3.5"/><path class="zl" d="M0 1.5H34M0 32.5H34"/></pattern></defs><rect width="1200" height="34" fill="url(#zp3)"/></svg><div class="wrap" style="padding-top:22px"><p class="disc"><span lang="en">This page is a sample made without the business asking for it. It uses only facts from the business&#x27;s own public page (<span class="url">https://mahalakshmisilks.wixsite.com/website</span>), read on 14 Dec 2026. It is not their official website. Made with AI assistance.</span><span lang="ta">இந்தப் பக்கம் வணிகம் கேட்காமலேயே உருவாக்கிய மாதிரி. வணிகத்தின் சொந்தப் பொதுப் பக்கத்தில் (<span class="url">https://mahalakshmisilks.wixsite.com/website</span>) 14 டிசம்பர் 2026 அன்று பார்த்த தகவல்களை மட்டுமே இது பயன்படுத்துகிறது. இது அவர்களின் அதிகாரப்பூர்வ வலைத்தளம் அல்ல. AI உதவியுடன் உருவாக்கப்பட்டது.</span></p><p class="disc ill"><span lang="en">Illustrative image, not a photo of this business.</span><span lang="ta">மாதிரிப் படம், இந்த நிறுவனத்தின் புகைப்படம் அல்ல.</span></p></div></footer>
+<nav class="dock" aria-label="Call or email" style="--n:2"><a class="d-call" href="tel:+919843166777"><span lang="en">Call</span><span lang="ta">அழைக்க</span></a><a class="d-mail" href="mailto:mahalakshmisilks14@gmail.com"><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></a></nav>
 <script>
 (function(){
  var d=document.documentElement,bs=document.querySelectorAll('.lang button');
+ var im=document.querySelectorAll('img[data-alt-ta]');
+ for(var j=0;j<im.length;j++)im[j].setAttribute('data-alt-en',im[j].getAttribute('alt'));
  function set(l){d.setAttribute('data-lang',l);d.setAttribute('lang',l);
+  for(var j=0;j<im.length;j++)im[j].setAttribute('alt',im[j].getAttribute('data-alt-'+l));
   for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',bs[i].getAttribute('data-set')===l?'true':'false');
-  try{localStorage.setItem('lang',l)}catch(e){}}
+  try{localStorage.setItem('lang',l)}catch(e){}fit()}
  for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){set(this.getAttribute('data-set'))});
+ function fit(){var h=document.querySelector('main section');if(h)d.style.setProperty('--top',Math.round(h.getBoundingClientRect().top+window.pageYOffset)+'px')}
+ fit();window.addEventListener('resize',fit);
  var s=null;try{s=localStorage.getItem('lang')}catch(e){}
  if(s==='ta'||s==='en')set(s);
 })();
