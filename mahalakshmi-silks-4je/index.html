@@ -51,13 +51,56 @@ button{font:inherit}
 .demo{text-align:center;font-size:13px;line-height:1.45;padding:7px 16px}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 .dock a{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;font-weight:700;font-size:16px}
-body{padding-bottom:76px}
+body{padding-bottom:calc(var(--dockh,72px) + 10px)}
 @media(min-width:900px){.dock{display:none}body{padding-bottom:0}}
 @media(max-width:899px){main>section:first-of-type .btns a.btn:not(.primary){display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.dock,.lang,.jump{display:none}body{padding:0}.rv{opacity:1!important;transform:none!important}}
 .disc+.disc{margin-top:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* v4 offer layer: shared structure; each design styles it in its own language */
+html[data-lang=en] a[lang=ta],html[data-lang=ta] a[lang=en]{display:none!important}
+.offer{position:relative}
+.of-card{position:relative}
+.of-from{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.45;font-weight:700}
+.of-mark{flex:none;width:12px;height:12px;margin-top:4px}
+.of-body,.of-grid{display:grid;gap:22px}
+.of-lead h2{margin:0}
+.of-prices,.of-terms,.of-prom,.of-get,.of-steps{list-style:none}
+.of-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.of-body>*,.of-grid>*,.of-talk>*{min-width:0}
+.of-prices li{display:flex;flex-direction:column;gap:2px;padding:12px 14px}
+.of-amt{font-size:26px;line-height:1.1;font-weight:800;white-space:nowrap}
+.of-what{font-size:15px;line-height:1.35}
+.of-terms{display:grid;gap:6px;margin-top:14px;font-size:16px}
+.of-terms li,.of-get li,.of-prom li{position:relative;padding-left:22px}
+.of-terms li::before,.of-get li::before{content:"";position:absolute;left:3px;top:.62em;width:8px;height:8px}
+.of-prom{display:grid;gap:8px}
+.of-prom li{font-weight:700;padding:10px 14px 10px 40px}
+.of-prom li::before{content:"";position:absolute;left:14px;top:15px;width:8px;height:14px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.of-btns{display:flex;flex-wrap:wrap;gap:10px}
+.of-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;text-decoration:none;font-weight:700;font-size:16px;line-height:1.2;text-align:center}
+.of-b .num{font-weight:600}
+.of-more a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.of-get{display:grid;gap:8px}
+.of-steps{display:grid;gap:14px;counter-reset:none}
+.of-steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.of-n{display:grid;place-items:center;width:34px;height:34px;font-weight:800}
+.of-steps h4{font-size:17px;line-height:1.3}
+.of-steps p{font-size:15px;line-height:1.5;margin-top:2px}
+.of-talk{display:grid;gap:14px}
+.of-who .num,.of-email{font-weight:700}
+.of-email{overflow-wrap:anywhere}
+@media(max-width:420px){.of-b{flex:1 1 100%}}
+@media(min-width:900px){.of-top .of-body{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:start}
+ .of-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+ .of-talk{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px}}
+.dock a{flex-direction:column;gap:1px;min-height:48px;padding:3px 4px;line-height:1.15;text-align:center}
+.dock a b{font-size:16px;font-weight:700}
+.dock a small{font-size:12px;font-weight:600;line-height:1.2}
+html[data-lang=ta] .dock a b{font-size:13px;white-space:nowrap}
+html[data-lang=ta] .dock a small{font-size:11px;white-space:nowrap}
+.dock .d-get{position:relative}
 :root{--maroon:#5b0f20;--maroon2:#78182d;--maroon-d:#3a0812;--gold:#c9a24a;--gold2:#e6cc86;--ivory:#fbf5e8;--ivory2:#f3e8d0;--ink:#3a0b16;--muted:#6a3f47;--rani:#9e1f45;--raise:#962f45;
 --serif:"Sitka Display","Palatino Linotype","Book Antiqua",Georgia,"Noto Serif Tamil","Noto Sans Tamil","Nirmala UI","Latha","Tamil Sangam MN",serif;--body:Constantia,Georgia,"Times New Roman","Noto Serif Tamil","Noto Sans Tamil","Nirmala UI","Latha","Tamil Sangam MN",serif}
 body{background:var(--ivory);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75}
@@ -81,7 +124,7 @@ html[data-lang=ta] body{font-size:17px}
 .zari .zb{fill:var(--gold)}.zari .zd{fill:var(--maroon2)}.zari .zc{fill:var(--gold2)}.zari .zl{stroke:var(--maroon-d);stroke-width:2}
 /* hero */
 .hero{background:var(--maroon);color:var(--ivory);display:flex;flex-direction:column}
-.stage{position:relative;flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:calc(100svh - 68px - var(--top,120px) - 60px)}
+.stage{position:relative;flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:calc(100svh - var(--dockh,72px) - var(--top,120px) - 60px)}
 .hp,.hp img{position:absolute;inset:0;width:100%;height:100%}
 .hp img{object-fit:cover;object-position:50% 80%}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,8,18,.97) 0,rgba(58,8,18,.95) 56%,rgba(58,8,18,.68) 70%,rgba(58,8,18,.1) 86%,rgba(58,8,18,0) 100%)}
@@ -161,7 +204,7 @@ footer{background:var(--maroon-d);color:#e9d8cc;padding:0 0 36px}
  .hero .copy{align-self:center}
  .sec{padding:96px 0}
  .vbox{padding:56px 48px}}
-@media(max-width:899px){body{padding-bottom:0}footer{padding-bottom:112px}}
+@media(max-width:899px){body{padding-bottom:0}footer{padding-bottom:calc(var(--dockh,72px) + 40px)}}
 @media(max-width:420px){.btn{width:100%;justify-content:center}.brand .nm{font-size:19px}}
 @media(max-width:899px) and (max-height:700px){.hero .orn{display:none}.hero .wrap{padding-top:14px;padding-bottom:40px;gap:10px}.hero h1{margin:4px 0 8px}.hero .sub{margin-top:8px}.btns{margin-top:14px}.zari{height:22px}}
 /* v3 blocks */
@@ -187,6 +230,40 @@ html[data-lang=ta] .faq summary{font-size:19px;line-height:1.55}
 .reach .go:hover{background:var(--maroon2);color:var(--ivory)}
 .reach .go.mail{font-size:15px;padding:0 14px}
 .reach .addr{font:400 21px/1.5 var(--serif)}
+/* v4: the web designer's offer = a plain white note card with a dashed rani edge and a seal, apart from the gold-framed shop blocks */
+.offer{padding:40px 0 44px;background:var(--ivory)}
+.of-end{padding:8px 0 56px;background:var(--ivory2)}
+.of-card{background:#fff;border:2px dashed var(--rani);border-radius:6px;padding:24px 20px 26px;max-width:980px;margin:0 auto;font-family:system-ui,"Segoe UI","Nirmala UI",sans-serif;font-size:17px;line-height:1.6}
+.of-from{color:var(--rani);font-size:14px;border-bottom:1px solid #ecd6de;padding-bottom:12px;margin-bottom:18px}
+.of-mark{width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--maroon);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--gold)}
+.offer h2{font:500 clamp(30px,5vw,46px)/1.12 var(--serif);color:var(--maroon)}
+html[data-lang=ta] .offer h2{font-size:clamp(24px,4vw,36px);line-height:1.4}
+.of-intro{color:var(--muted);margin-top:8px}
+.of-prices li{background:var(--maroon);color:var(--ivory);border-radius:4px}
+.of-amt{font:600 27px/1.1 var(--serif);color:var(--gold2)}
+.of-what{color:var(--ivory)}
+.of-terms{color:var(--ink)}
+.of-terms li::before,.of-get li::before{background:var(--gold);transform:rotate(45deg)}
+.of-prom{margin-top:18px}
+.of-prom li{background:var(--ivory);border-left:3px solid var(--gold);color:var(--ink)}
+.of-prom li::before{color:var(--maroon)}
+.of-btns{margin-top:18px}
+.of-b{border-radius:999px;border:1px solid var(--maroon);color:var(--maroon);background:#fff;padding:10px 22px}
+.of-call{background:var(--maroon);color:var(--ivory)}
+.of-b:hover{background:var(--maroon2);color:var(--ivory)}
+.of-more{margin-top:6px}.of-more a{color:var(--maroon)}
+.of-end .of-lead{margin-bottom:22px}
+.of-col h3,.of-talk h3{font:500 24px/1.25 var(--serif);color:var(--maroon);border-bottom:1px solid #e2cfa4;padding-bottom:8px;margin-bottom:14px}
+html[data-lang=ta] .of-col h3,html[data-lang=ta] .of-talk h3{font-size:20px;line-height:1.5}
+.of-get{color:var(--ink)}
+.of-n{background:var(--maroon);color:var(--gold2);border-radius:50%;font:600 16px/1 var(--serif)}
+.of-steps h4{font:600 17px/1.35 system-ui,"Segoe UI","Nirmala UI",sans-serif;color:var(--maroon)}
+.of-steps p{color:var(--muted)}
+.of-talk{margin-top:22px;border-top:1px dashed var(--rani);padding-top:20px}
+.of-talk .of-btns{margin-top:0}
+.of-who{color:var(--muted)}
+@media(min-width:900px){.of-card{padding:36px 44px}.offer{padding:64px 0}.of-end{padding:8px 0 80px}}
+.dock .d-get{background:#fff;color:var(--maroon);box-shadow:inset 0 0 0 2px var(--rani)}
 </style>
 </head>
 <body>
@@ -208,6 +285,7 @@ html[data-lang=ta] .faq summary{font-size:19px;line-height:1.55}
 </div>
 </div><p class="cap hcap"><span lang="en">Illustrative image, not a photo of this business</span><span lang="ta">மாதிரிப் படம், இந்த கடையின் புகைப்படம் அல்ல</span></p></div><svg class="zari" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="zp2" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" class="zb"/><path class="zd" d="M17 5L29 17L17 29L5 17Z"/><circle class="zc" cx="17" cy="17" r="3.5"/><path class="zl" d="M0 1.5H34M0 32.5H34"/></pattern></defs><rect width="1200" height="34" fill="url(#zp2)"/></svg></section>
 <nav class="jump" aria-label="On this page / இந்தப் பக்கத்தில்"><div class="jump-in"><a href="#collection"><span lang="en">Collection</span><span lang="ta">தொகுப்பு</span></a><a href="#faq"><span lang="en">Questions</span><span lang="ta">கேள்விகள்</span></a><a href="#visit"><span lang="en">Visit</span><span lang="ta">வருகை</span></a></div></nav>
+<aside class="offer of-top" id="get-this-site" data-seller aria-label="Offer from Vignesh, the web designer. Not from Mahalakshmi Silks."><div class="wrap"><div class="of-card"><p class="of-from"><span class="of-mark" aria-hidden="true"></span><span class="of-ft"><span lang="en">From Vignesh, the web designer who made this sample. Not from Mahalakshmi Silks.</span><span lang="ta">இந்த மாதிரியை உருவாக்கிய வலை வடிவமைப்பாளர் விக்னேஷிடமிருந்து. Mahalakshmi Silks கடையிலிருந்து அல்ல.</span></span></p><div class="of-body"><div class="of-lead"><h2><span lang="en">Want this as your own website?</span><span lang="ta">இதை உங்கள் சொந்த வலைத்தளமாக வேண்டுமா?</span></h2><p class="of-intro"><span lang="en">This page is a sample made for Mahalakshmi Silks. It can become your own website.</span><span lang="ta">இந்தப் பக்கம் Mahalakshmi Silks கடைக்காக உருவாக்கிய மாதிரி. இது உங்கள் சொந்த வலைத்தளமாக மாறலாம்.</span></p></div><div class="of-deal"><ul class="of-prices"><li><span class="of-amt"><span lang="en">Rs 5,999</span><span lang="ta">ரூ 5,999</span></span><span class="of-what"><span lang="en">One-page site</span><span lang="ta">ஒரு பக்க வலைத்தளம்</span></span></li><li><span class="of-amt"><span lang="en">Rs 9,999</span><span lang="ta">ரூ 9,999</span></span><span class="of-what"><span lang="en">Up to 5 pages</span><span lang="ta">5 பக்கங்கள் வரை</span></span></li></ul><ul class="of-terms"><li><span lang="en">First-year .in domain and hosting included.</span><span lang="ta">முதல் ஆண்டுக்கான .in டொமைனும் ஹோஸ்டிங்கும் இதில் அடங்கும்.</span></li><li><span lang="en">Rs 1,999 a year from the second year.</span><span lang="ta">இரண்டாம் ஆண்டு முதல் ஆண்டுக்கு ரூ 1,999.</span></li><li><span lang="en">Half is paid after you approve this sample, the balance before go-live.</span><span lang="ta">இந்த மாதிரியை நீங்கள் ஒப்புக்கொண்ட பிறகு பாதித் தொகை, வெளியீட்டுக்கு முன் மீதித் தொகை.</span></li><li><span lang="en">The domain is registered in your name.</span><span lang="ta">டொமைன் உங்கள் பெயரிலேயே பதிவு செய்யப்படும்.</span></li></ul></div></div><ul class="of-prom"><li><span lang="en">Ready to go live within 3 days after you approve this sample.</span><span lang="ta">இந்த மாதிரியை நீங்கள் ஒப்புக்கொண்ட பிறகு 3 நாட்களுக்குள் வெளியிடத் தயார்.</span></li><li><span lang="en">Changes to this sample are free before you pay.</span><span lang="ta">நீங்கள் பணம் செலுத்தும் முன் இந்த மாதிரியில் செய்யும் மாற்றங்கள் இலவசம்.</span></li></ul><div class="of-btns"><a class="of-b of-call" href="tel:+919080647802"><span lang="en">Call Vignesh</span><span lang="ta">விக்னேஷை அழைக்க</span> <span class="num">9080647802</span></a><a class="of-b of-wa" lang="en" href="https://wa.me/919080647802?text=Hi%20Vignesh%2C%20I%20saw%20the%20sample%20website%20for%20Mahalakshmi%20Silks.%20I%27d%20like%20to%20talk%20about%20it.">WhatsApp Vignesh</a><a class="of-b of-wa" lang="ta" href="https://wa.me/919080647802?text=%E0%AE%B5%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%20%E0%AE%B5%E0%AE%BF%E0%AE%95%E0%AF%8D%E0%AE%A9%E0%AF%87%E0%AE%B7%E0%AF%8D%2C%20Mahalakshmi%20Silks%20%E0%AE%95%E0%AE%9F%E0%AF%88%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%95%20%E0%AE%89%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%AF%20%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AE%BF%20%E0%AE%B5%E0%AE%B2%E0%AF%88%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B3%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%88%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%87%E0%AE%A9%E0%AF%8D.%20%E0%AE%87%E0%AE%A4%E0%AF%88%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%BF%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AF%87%E0%AE%9A%20%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AF%81%E0%AE%95%E0%AE%BF%E0%AE%B1%E0%AF%87%E0%AE%A9%E0%AF%8D.">விக்னேஷுக்கு WhatsApp</a><a class="of-b of-mail" lang="en" href="mailto:vigneshraja2021@gmail.com?subject=Sample%20website%20for%20Mahalakshmi%20Silks">Email Vignesh</a><a class="of-b of-mail" lang="ta" href="mailto:vigneshraja2021@gmail.com?subject=Mahalakshmi%20Silks%20-%20%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AE%BF%20%E0%AE%B5%E0%AE%B2%E0%AF%88%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B3%E0%AE%AE%E0%AF%8D">விக்னேஷுக்கு மின்னஞ்சல்</a></div><p class="of-more"><a href="#offer"><span lang="en">What you get and how it works</span><span lang="ta">கிடைப்பவை, எப்படி நடக்கும்</span></a></p></div></div></aside>
 <section class="sec" id="collection"><div class="wrap">
 <div class="sec-h"><h2><span lang="en">From the collection</span><span lang="ta">தொகுப்பிலிருந்து</span></h2><p><span lang="en">Three sarees named on the shop&#x27;s page. Visit or call to see the colours in person.</span><span lang="ta">கடையின் பக்கத்தில் உள்ள மூன்று புடவைகள். நிறங்களை நேரில் பார்க்கக் கடைக்கு வாருங்கள் அல்லது அழையுங்கள்.</span></p></div>
 <div class="colls"><article class="coll"><div class="swatch sw1" aria-hidden="true"><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><defs><pattern id="wB" width="50" height="50" patternUnits="userSpaceOnUse">
@@ -229,9 +307,10 @@ html[data-lang=ta] .faq summary{font-size:19px;line-height:1.55}
 <section class="sec visit" id="visit"><div class="wrap">
 <div class="vgrid"><figure class="ph ph-visit"><img src="img/zari.jpg" width="640" height="800" alt="Folded silk sarees with gold zari borders and small butta motifs, stacked on a shop shelf (illustrative image)" data-alt-ta="தங்க ஜரி பார்டரும் சிறிய புட்டா உருவங்களும் கொண்ட, மடித்து அடுக்கிய பட்டுப் புடவைகள் (மாதிரிப் படம்)" loading="lazy" decoding="async"><figcaption class="cap"><span lang="en">Illustrative image, not a photo of this business</span><span lang="ta">மாதிரிப் படம், இந்த கடையின் புகைப்படம் அல்ல</span></figcaption></figure><div class="vbox"><div><h2><span lang="en">Visit the shop</span><span lang="ta">கடைக்கு வாருங்கள்</span></h2><p class="lead"><span lang="en">Call ahead or write to the shop, then come and see the sarees.</span><span lang="ta">முன்பே அழையுங்கள் அல்லது மின்னஞ்சல் அனுப்புங்கள்; பிறகு நேரில் வந்து புடவைகளைப் பாருங்கள்.</span></p></div><div class="orn" aria-hidden="true"><i></i></div><ol class="reach"><li><span class="n" aria-hidden="true">01</span><div class="rt"><h3><span lang="en">Phone</span><span lang="ta">தொலைபேசி</span></h3><p><span lang="en">Call this number.</span><span lang="ta">இந்த எண்ணில் அழையுங்கள்.</span></p></div><div class="ra"><a class="go tel" href="tel:+919843166777">+91 98431 66777</a></div></li><li><span class="n" aria-hidden="true">02</span><div class="rt"><h3><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></h3><p><span lang="en">Write to this address.</span><span lang="ta">இந்த முகவரிக்கு மின்னஞ்சல் அனுப்புங்கள்.</span></p></div><div class="ra"><a class="go mail" href="mailto:mahalakshmisilks14@gmail.com">mahalakshmisilks14@gmail.com</a></div></li><li><span class="n" aria-hidden="true">03</span><div class="rt"><h3><span lang="en">Address</span><span lang="ta">முகவரி</span></h3><p><span lang="en">Come in person to this address.</span><span lang="ta">இந்த முகவரிக்கு நேரில் வாருங்கள்.</span></p></div><div class="ra"><p class="addr">22-a, Rangi Street, Gugai, Salem - 636006</p></div></li></ol></div></div>
 </div></section>
+<aside class="offer of-end" id="offer" data-seller aria-label="Offer from Vignesh, the web designer. Not from Mahalakshmi Silks."><div class="wrap"><div class="of-card"><p class="of-from"><span class="of-mark" aria-hidden="true"></span><span class="of-ft"><span lang="en">From Vignesh, the web designer who made this sample. Not from Mahalakshmi Silks.</span><span lang="ta">இந்த மாதிரியை உருவாக்கிய வலை வடிவமைப்பாளர் விக்னேஷிடமிருந்து. Mahalakshmi Silks கடையிலிருந்து அல்ல.</span></span></p><div class="of-lead"><h2><span lang="en">Want this as your own website?</span><span lang="ta">இதை உங்கள் சொந்த வலைத்தளமாக வேண்டுமா?</span></h2><p class="of-intro"><span lang="en">The full offer: what it costs, what you get and the three steps.</span><span lang="ta">முழு விவரம்: கட்டணம், உங்களுக்குக் கிடைப்பவை, மூன்று படிகள்.</span></p></div><div class="of-grid"><div class="of-col of-c1"><h3><span lang="en">What it costs</span><span lang="ta">கட்டணம்</span></h3><ul class="of-prices"><li><span class="of-amt"><span lang="en">Rs 5,999</span><span lang="ta">ரூ 5,999</span></span><span class="of-what"><span lang="en">One-page site</span><span lang="ta">ஒரு பக்க வலைத்தளம்</span></span></li><li><span class="of-amt"><span lang="en">Rs 9,999</span><span lang="ta">ரூ 9,999</span></span><span class="of-what"><span lang="en">Up to 5 pages</span><span lang="ta">5 பக்கங்கள் வரை</span></span></li></ul><ul class="of-terms"><li><span lang="en">First-year .in domain and hosting included.</span><span lang="ta">முதல் ஆண்டுக்கான .in டொமைனும் ஹோஸ்டிங்கும் இதில் அடங்கும்.</span></li><li><span lang="en">Rs 1,999 a year from the second year.</span><span lang="ta">இரண்டாம் ஆண்டு முதல் ஆண்டுக்கு ரூ 1,999.</span></li><li><span lang="en">Half is paid after you approve this sample, the balance before go-live.</span><span lang="ta">இந்த மாதிரியை நீங்கள் ஒப்புக்கொண்ட பிறகு பாதித் தொகை, வெளியீட்டுக்கு முன் மீதித் தொகை.</span></li><li><span lang="en">The domain is registered in your name.</span><span lang="ta">டொமைன் உங்கள் பெயரிலேயே பதிவு செய்யப்படும்.</span></li></ul></div><div class="of-col of-c2"><h3><span lang="en">What you get</span><span lang="ta">உங்களுக்குக் கிடைப்பவை</span></h3><ul class="of-get"><li><span lang="en">Works on phones</span><span lang="ta">மொபைல் போன்களிலும் சரியாகத் தெரியும்</span></li><li><span lang="en">English and Tamil</span><span lang="ta">ஆங்கிலம், தமிழ் இரண்டிலும்</span></li><li><span lang="en">Your own .in domain</span><span lang="ta">உங்கள் சொந்த .in டொமைன்</span></li><li><span lang="en">Call and email buttons</span><span lang="ta">அழைப்பு, மின்னஞ்சல் பொத்தான்கள்</span></li><li><span lang="en">Your address shown as text</span><span lang="ta">உங்கள் முகவரி எழுத்தாக</span></li><li><span lang="en">Free changes to this sample before you pay</span><span lang="ta">பணம் செலுத்தும் முன் இந்த மாதிரியில் இலவச மாற்றங்கள்</span></li></ul></div><div class="of-col of-c3"><h3><span lang="en">How it works</span><span lang="ta">எப்படி நடக்கும்</span></h3><ol class="of-steps"><li><span class="of-n" aria-hidden="true">1</span><div><h4><span lang="en">You approve this sample</span><span lang="ta">இந்த மாதிரியை ஒப்புக்கொள்கிறீர்கள்</span></h4><p><span lang="en">Ask for changes first if you want any. They are free before you pay.</span><span lang="ta">மாற்றங்கள் வேண்டுமானால் முதலில் கேளுங்கள். பணம் செலுத்தும் முன் அவை இலவசம்.</span></p></div></li><li><span class="of-n" aria-hidden="true">2</span><div><h4><span lang="en">You pay half</span><span lang="ta">பாதித் தொகையைச் செலுத்துகிறீர்கள்</span></h4><p><span lang="en">Half the price, after you approve this sample.</span><span lang="ta">இந்த மாதிரியை ஒப்புக்கொண்ட பிறகு, விலையில் பாதி.</span></p></div></li><li><span class="of-n" aria-hidden="true">3</span><div><h4><span lang="en">Live within 3 days</span><span lang="ta">3 நாட்களுக்குள் வெளியீடு</span></h4><p><span lang="en">Your site goes live within 3 days after you approve this sample. You pay the balance before go-live.</span><span lang="ta">மாதிரியை ஒப்புக்கொண்ட 3 நாட்களுக்குள் உங்கள் வலைத்தளம் வெளியாகும். மீதித் தொகையை வெளியீட்டுக்கு முன் செலுத்துகிறீர்கள்.</span></p></div></li></ol></div></div><ul class="of-prom"><li><span lang="en">Ready to go live within 3 days after you approve this sample.</span><span lang="ta">இந்த மாதிரியை நீங்கள் ஒப்புக்கொண்ட பிறகு 3 நாட்களுக்குள் வெளியிடத் தயார்.</span></li><li><span lang="en">Changes to this sample are free before you pay.</span><span lang="ta">நீங்கள் பணம் செலுத்தும் முன் இந்த மாதிரியில் செய்யும் மாற்றங்கள் இலவசம்.</span></li></ul><div class="of-talk"><div><h3><span lang="en">Talk to Vignesh</span><span lang="ta">விக்னேஷிடம் பேசுங்கள்</span></h3><p class="of-who"><span lang="en">Vignesh, web designer</span><span lang="ta">விக்னேஷ், வலை வடிவமைப்பாளர்</span><br><span class="num">9080647802</span> · <span class="of-email">vigneshraja2021@gmail.com</span></p></div><div class="of-btns"><a class="of-b of-call" href="tel:+919080647802"><span lang="en">Call Vignesh</span><span lang="ta">விக்னேஷை அழைக்க</span> <span class="num">9080647802</span></a><a class="of-b of-wa" lang="en" href="https://wa.me/919080647802?text=Hi%20Vignesh%2C%20I%20saw%20the%20sample%20website%20for%20Mahalakshmi%20Silks.%20I%27d%20like%20to%20talk%20about%20it.">WhatsApp Vignesh</a><a class="of-b of-wa" lang="ta" href="https://wa.me/919080647802?text=%E0%AE%B5%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%20%E0%AE%B5%E0%AE%BF%E0%AE%95%E0%AF%8D%E0%AE%A9%E0%AF%87%E0%AE%B7%E0%AF%8D%2C%20Mahalakshmi%20Silks%20%E0%AE%95%E0%AE%9F%E0%AF%88%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%95%20%E0%AE%89%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%AF%20%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AE%BF%20%E0%AE%B5%E0%AE%B2%E0%AF%88%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B3%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%88%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%87%E0%AE%A9%E0%AF%8D.%20%E0%AE%87%E0%AE%A4%E0%AF%88%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%BF%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AF%87%E0%AE%9A%20%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AF%81%E0%AE%95%E0%AE%BF%E0%AE%B1%E0%AF%87%E0%AE%A9%E0%AF%8D.">விக்னேஷுக்கு WhatsApp</a><a class="of-b of-mail" lang="en" href="mailto:vigneshraja2021@gmail.com?subject=Sample%20website%20for%20Mahalakshmi%20Silks">Email Vignesh</a><a class="of-b of-mail" lang="ta" href="mailto:vigneshraja2021@gmail.com?subject=Mahalakshmi%20Silks%20-%20%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AE%BF%20%E0%AE%B5%E0%AE%B2%E0%AF%88%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B3%E0%AE%AE%E0%AF%8D">விக்னேஷுக்கு மின்னஞ்சல்</a></div></div></div></div></aside>
 </main>
 <footer><svg class="zari" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="zp3" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" class="zb"/><path class="zd" d="M17 5L29 17L17 29L5 17Z"/><circle class="zc" cx="17" cy="17" r="3.5"/><path class="zl" d="M0 1.5H34M0 32.5H34"/></pattern></defs><rect width="1200" height="34" fill="url(#zp3)"/></svg><div class="wrap" style="padding-top:22px"><p class="disc"><span lang="en">This page is a sample made without the business asking for it. It uses only facts from the business&#x27;s own public page (<span class="url">https://mahalakshmisilks.wixsite.com/website</span>), read on 14 Dec 2026. It is not their official website. Made with AI assistance.</span><span lang="ta">இந்தப் பக்கம் வணிகம் கேட்காமலேயே உருவாக்கிய மாதிரி. வணிகத்தின் சொந்தப் பொதுப் பக்கத்தில் (<span class="url">https://mahalakshmisilks.wixsite.com/website</span>) 14 டிசம்பர் 2026 அன்று பார்த்த தகவல்களை மட்டுமே இது பயன்படுத்துகிறது. இது அவர்களின் அதிகாரப்பூர்வ வலைத்தளம் அல்ல. AI உதவியுடன் உருவாக்கப்பட்டது.</span></p><p class="disc ill"><span lang="en">Illustrative image, not a photo of this business.</span><span lang="ta">மாதிரிப் படம், இந்த கடையின் புகைப்படம் அல்ல.</span></p></div></footer>
-<nav class="dock" aria-label="Call or email" style="--n:2"><a class="d-call" href="tel:+919843166777"><span lang="en">Call</span><span lang="ta">அழைக்க</span></a><a class="d-mail" href="mailto:mahalakshmisilks14@gmail.com"><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></a></nav>
+<nav class="dock" aria-label="Call Mahalakshmi Silks, or get this website from the web designer" style="--n:2"><a class="d-call" href="tel:+919843166777"><b><span lang="en">Call</span><span lang="ta">அழைக்க</span></b><small>Mahalakshmi</small></a><a class="d-get" lang="en" data-seller href="https://wa.me/919080647802?text=Hi%20Vignesh%2C%20I%20saw%20the%20sample%20website%20for%20Mahalakshmi%20Silks.%20I%27d%20like%20to%20talk%20about%20it." aria-label="Get this website. Offer from Vignesh, the web designer. Not from Mahalakshmi Silks."><b>Get this website</b><small>from the web designer</small></a><a class="d-get" lang="ta" data-seller href="https://wa.me/919080647802?text=%E0%AE%B5%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%20%E0%AE%B5%E0%AE%BF%E0%AE%95%E0%AF%8D%E0%AE%A9%E0%AF%87%E0%AE%B7%E0%AF%8D%2C%20Mahalakshmi%20Silks%20%E0%AE%95%E0%AE%9F%E0%AF%88%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%95%20%E0%AE%89%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%AF%20%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AE%BF%20%E0%AE%B5%E0%AE%B2%E0%AF%88%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B3%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%88%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%87%E0%AE%A9%E0%AF%8D.%20%E0%AE%87%E0%AE%A4%E0%AF%88%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%BF%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AF%87%E0%AE%9A%20%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AF%81%E0%AE%95%E0%AE%BF%E0%AE%B1%E0%AF%87%E0%AE%A9%E0%AF%8D." aria-label="வலைத்தளம் பெற. வலை வடிவமைப்பாளர் விக்னேஷ் வழங்குவது. Mahalakshmi Silks கடையிலிருந்து அல்ல."><b>வலைத்தளம் பெற</b><small>வடிவமைப்பாளரிடம்</small></a></nav>
 <script>
 (function(){
  var d=document.documentElement,bs=document.querySelectorAll('.lang button');
@@ -242,7 +321,8 @@ html[data-lang=ta] .faq summary{font-size:19px;line-height:1.55}
   for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',bs[i].getAttribute('data-set')===l?'true':'false');
   try{localStorage.setItem('lang',l)}catch(e){}fit()}
  for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){set(this.getAttribute('data-set'))});
- function fit(){var h=document.querySelector('main section');if(h)d.style.setProperty('--top',Math.round(h.getBoundingClientRect().top+window.pageYOffset)+'px')}
+ function fit(){var h=document.querySelector('main section');if(h)d.style.setProperty('--top',Math.round(h.getBoundingClientRect().top+window.pageYOffset)+'px');
+  var k=document.querySelector('.dock');if(k&&k.offsetHeight)d.style.setProperty('--dockh',k.offsetHeight+'px')}
  fit();window.addEventListener('resize',fit);
  var s=null;try{s=localStorage.getItem('lang')}catch(e){}
  if(s==='ta'||s==='en')set(s);

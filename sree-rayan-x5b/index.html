@@ -51,13 +51,56 @@ button{font:inherit}
 .demo{text-align:center;font-size:13px;line-height:1.45;padding:7px 16px}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 .dock a{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;font-weight:700;font-size:16px}
-body{padding-bottom:76px}
+body{padding-bottom:calc(var(--dockh,72px) + 10px)}
 @media(min-width:900px){.dock{display:none}body{padding-bottom:0}}
 @media(max-width:899px){main>section:first-of-type .btns a.btn:not(.primary){display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.dock,.lang,.jump{display:none}body{padding:0}.rv{opacity:1!important;transform:none!important}}
 .disc+.disc{margin-top:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* v4 offer layer: shared structure; each design styles it in its own language */
+html[data-lang=en] a[lang=ta],html[data-lang=ta] a[lang=en]{display:none!important}
+.offer{position:relative}
+.of-card{position:relative}
+.of-from{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.45;font-weight:700}
+.of-mark{flex:none;width:12px;height:12px;margin-top:4px}
+.of-body,.of-grid{display:grid;gap:22px}
+.of-lead h2{margin:0}
+.of-prices,.of-terms,.of-prom,.of-get,.of-steps{list-style:none}
+.of-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.of-body>*,.of-grid>*,.of-talk>*{min-width:0}
+.of-prices li{display:flex;flex-direction:column;gap:2px;padding:12px 14px}
+.of-amt{font-size:26px;line-height:1.1;font-weight:800;white-space:nowrap}
+.of-what{font-size:15px;line-height:1.35}
+.of-terms{display:grid;gap:6px;margin-top:14px;font-size:16px}
+.of-terms li,.of-get li,.of-prom li{position:relative;padding-left:22px}
+.of-terms li::before,.of-get li::before{content:"";position:absolute;left:3px;top:.62em;width:8px;height:8px}
+.of-prom{display:grid;gap:8px}
+.of-prom li{font-weight:700;padding:10px 14px 10px 40px}
+.of-prom li::before{content:"";position:absolute;left:14px;top:15px;width:8px;height:14px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.of-btns{display:flex;flex-wrap:wrap;gap:10px}
+.of-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;text-decoration:none;font-weight:700;font-size:16px;line-height:1.2;text-align:center}
+.of-b .num{font-weight:600}
+.of-more a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.of-get{display:grid;gap:8px}
+.of-steps{display:grid;gap:14px;counter-reset:none}
+.of-steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.of-n{display:grid;place-items:center;width:34px;height:34px;font-weight:800}
+.of-steps h4{font-size:17px;line-height:1.3}
+.of-steps p{font-size:15px;line-height:1.5;margin-top:2px}
+.of-talk{display:grid;gap:14px}
+.of-who .num,.of-email{font-weight:700}
+.of-email{overflow-wrap:anywhere}
+@media(max-width:420px){.of-b{flex:1 1 100%}}
+@media(min-width:900px){.of-top .of-body{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:start}
+ .of-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+ .of-talk{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px}}
+.dock a{flex-direction:column;gap:1px;min-height:48px;padding:3px 4px;line-height:1.15;text-align:center}
+.dock a b{font-size:16px;font-weight:700}
+.dock a small{font-size:12px;font-weight:600;line-height:1.2}
+html[data-lang=ta] .dock a b{font-size:13px;white-space:nowrap}
+html[data-lang=ta] .dock a small{font-size:11px;white-space:nowrap}
+.dock .d-get{position:relative}
 :root{--conc:#e3e1dc;--panel:#f6f5f2;--teal:#0f4c5c;--teal-d:#0a3440;--ink:#132a30;--muted:#46575c;--ox:#d0531c;--ox-ink:#a3360a;--mist:#d3e6ea;
 --head:"Trebuchet MS","Segoe UI",system-ui,"Noto Sans Tamil","Noto Serif Tamil","Nirmala UI","Latha","Tamil Sangam MN",sans-serif;--body:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Tamil","Noto Serif Tamil","Nirmala UI","Latha","Tamil Sangam MN",sans-serif}
 body{background:var(--conc);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
@@ -79,7 +122,7 @@ background-image:radial-gradient(rgba(19,42,48,.07) 1px,transparent 1.4px),radia
 .lang button[aria-pressed=true]{background:var(--teal);color:#fff}
 /* hero */
 .hero{padding-top:14px}
-.slab{background:var(--teal);color:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;position:relative;min-height:calc(100svh - 68px - var(--top,120px) - 14px)}
+.slab{background:var(--teal);color:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;position:relative;min-height:calc(100svh - var(--dockh,72px) - var(--top,120px) - 14px)}
 .hp,.hp img{position:absolute;inset:0;width:100%;height:100%}
 .hp img{object-fit:cover;object-position:50% 85%}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,52,64,.98) 0,rgba(10,52,64,.95) 58%,rgba(10,52,64,.72) 70%,rgba(10,52,64,.12) 86%,rgba(10,52,64,0) 100%)}
@@ -179,6 +222,40 @@ footer{padding:30px 0 36px}
 .reach .go:hover{background:var(--mist)}
 .reach .addr{font-size:18px}
 @media(min-width:900px){.faq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px;align-items:start}.faq-wrap .lead{margin:0}}
+/* v4: the web designer's offer = a white rounded ticket with a dashed oxide edge, apart from the teal business slabs */
+.offer{padding:30px 0 34px}
+.of-end{padding:10px 0 56px}
+.of-card{background:#fff;border:3px dashed var(--ox);border-radius:28px;padding:22px 20px 24px}
+.of-from{display:inline-flex;background:var(--ox-ink);color:#fff;border-radius:18px;padding:8px 14px;margin-bottom:18px;font-size:14px}
+.of-mark{background:#fff;border-radius:50%;width:10px;height:10px;margin-top:5px}
+.offer h2{font:700 clamp(28px,5vw,46px)/1.08 var(--head);letter-spacing:-.02em;color:var(--teal-d)}
+html[data-lang=ta] .offer h2{font-size:clamp(24px,4vw,36px);line-height:1.38}
+.of-intro{color:var(--muted);margin-top:8px}
+.of-prices li{background:var(--mist);border-radius:18px;color:var(--ink)}
+.of-amt{font:700 26px/1.1 var(--head);color:var(--teal-d)}
+.of-what{color:var(--ink)}
+.of-terms{color:var(--ink)}
+.of-terms li::before,.of-get li::before{background:var(--ox);border-radius:50%}
+.of-prom{margin-top:18px}
+.of-prom li{background:#fff3ec;border-radius:18px;color:var(--ink)}
+.of-prom li::before{color:var(--ox-ink)}
+.of-btns{margin-top:18px}
+.of-b{border-radius:999px;border:2px solid var(--teal);color:var(--teal-d);background:#fff;padding:10px 22px}
+.of-call{background:var(--ox-ink);border-color:var(--ox-ink);color:#fff}
+.of-wa{background:var(--teal);color:#fff}
+.of-b:hover{filter:brightness(.94)}
+.of-more{margin-top:6px}.of-more a{color:var(--teal-d)}
+.of-end .of-lead{margin-bottom:22px}
+.of-col h3,.of-talk h3{font:700 21px/1.25 var(--head);color:var(--teal-d);margin-bottom:12px}
+.of-get{color:var(--ink)}
+.of-n{background:var(--teal);color:#fff;border-radius:50%;font:700 16px/1 var(--head)}
+.of-steps h4{font:700 17px/1.3 var(--head)}
+.of-steps p{color:var(--muted)}
+.of-talk{margin-top:22px;background:var(--panel);border-radius:22px;padding:18px 18px}
+.of-talk .of-btns{margin-top:0}
+.of-who{color:var(--muted)}
+@media(min-width:900px){.of-card{padding:34px 40px;border-radius:40px 40px 40px 120px}.offer{padding:48px 0 52px}.of-end{padding:10px 0 80px}}
+.dock .d-get{background:#fff;color:var(--teal-d);box-shadow:inset 0 0 0 2px var(--ox)}
 </style>
 </head>
 <body>
@@ -198,6 +275,7 @@ footer{padding:30px 0 36px}
 </div>
 <p class="cap hcap"><span lang="en">Illustrative image, not a photo of this business</span><span lang="ta">மாதிரிப் படம், இந்த நிறுவனத்தின் புகைப்படம் அல்ல</span></p></div></div></section>
 <nav class="jump" aria-label="On this page / இந்தப் பக்கத்தில்"><div class="jump-in"><a href="#work"><span lang="en">Work</span><span lang="ta">பணிகள்</span></a><a href="#services"><span lang="en">Services</span><span lang="ta">சேவைகள்</span></a><a href="#faq"><span lang="en">Questions</span><span lang="ta">கேள்விகள்</span></a><a href="#contact"><span lang="en">Contact</span><span lang="ta">தொடர்பு</span></a></div></nav>
+<aside class="offer of-top" id="get-this-site" data-seller aria-label="Offer from Vignesh, the web designer. Not from Sree Rayan Enterprises."><div class="wrap"><div class="of-card"><p class="of-from"><span class="of-mark" aria-hidden="true"></span><span class="of-ft"><span lang="en">From Vignesh, the web designer who made this sample. Not from Sree Rayan Enterprises.</span><span lang="ta">இந்த மாதிரியை உருவாக்கிய வலை வடிவமைப்பாளர் விக்னேஷிடமிருந்து. Sree Rayan Enterprises நிறுவனத்திடமிருந்து அல்ல.</span></span></p><div class="of-body"><div class="of-lead"><h2><span lang="en">Want this as your own website?</span><span lang="ta">இதை உங்கள் சொந்த வலைத்தளமாக வேண்டுமா?</span></h2><p class="of-intro"><span lang="en">This page is a sample made for Sree Rayan Enterprises. It can become your own website.</span><span lang="ta">இந்தப் பக்கம் Sree Rayan Enterprises நிறுவனத்துக்காக உருவாக்கிய மாதிரி. இது உங்கள் சொந்த வலைத்தளமாக மாறலாம்.</span></p></div><div class="of-deal"><ul class="of-prices"><li><span class="of-amt"><span lang="en">Rs 5,999</span><span lang="ta">ரூ 5,999</span></span><span class="of-what"><span lang="en">One-page site</span><span lang="ta">ஒரு பக்க வலைத்தளம்</span></span></li><li><span class="of-amt"><span lang="en">Rs 9,999</span><span lang="ta">ரூ 9,999</span></span><span class="of-what"><span lang="en">Up to 5 pages</span><span lang="ta">5 பக்கங்கள் வரை</span></span></li></ul><ul class="of-terms"><li><span lang="en">First-year .in domain and hosting included.</span><span lang="ta">முதல் ஆண்டுக்கான .in டொமைனும் ஹோஸ்டிங்கும் இதில் அடங்கும்.</span></li><li><span lang="en">Rs 1,999 a year from the second year.</span><span lang="ta">இரண்டாம் ஆண்டு முதல் ஆண்டுக்கு ரூ 1,999.</span></li><li><span lang="en">Half is paid after you approve this sample, the balance before go-live.</span><span lang="ta">இந்த மாதிரியை நீங்கள் ஒப்புக்கொண்ட பிறகு பாதித் தொகை, வெளியீட்டுக்கு முன் மீதித் தொகை.</span></li><li><span lang="en">The domain is registered in your name.</span><span lang="ta">டொமைன் உங்கள் பெயரிலேயே பதிவு செய்யப்படும்.</span></li></ul></div></div><ul class="of-prom"><li><span lang="en">Ready to go live within 3 days after you approve this sample.</span><span lang="ta">இந்த மாதிரியை நீங்கள் ஒப்புக்கொண்ட பிறகு 3 நாட்களுக்குள் வெளியிடத் தயார்.</span></li><li><span lang="en">Changes to this sample are free before you pay.</span><span lang="ta">நீங்கள் பணம் செலுத்தும் முன் இந்த மாதிரியில் செய்யும் மாற்றங்கள் இலவசம்.</span></li></ul><div class="of-btns"><a class="of-b of-call" href="tel:+919080647802"><span lang="en">Call Vignesh</span><span lang="ta">விக்னேஷை அழைக்க</span> <span class="num">9080647802</span></a><a class="of-b of-wa" lang="en" href="https://wa.me/919080647802?text=Hi%20Vignesh%2C%20I%20saw%20the%20sample%20website%20for%20Sree%20Rayan%20Enterprises.%20I%27d%20like%20to%20talk%20about%20it.">WhatsApp Vignesh</a><a class="of-b of-wa" lang="ta" href="https://wa.me/919080647802?text=%E0%AE%B5%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%20%E0%AE%B5%E0%AE%BF%E0%AE%95%E0%AF%8D%E0%AE%A9%E0%AF%87%E0%AE%B7%E0%AF%8D%2C%20Sree%20Rayan%20Enterprises%20%E0%AE%A8%E0%AE%BF%E0%AE%B1%E0%AF%81%E0%AE%B5%E0%AE%A9%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%95%20%E0%AE%89%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%AF%20%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AE%BF%20%E0%AE%B5%E0%AE%B2%E0%AF%88%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B3%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%88%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%87%E0%AE%A9%E0%AF%8D.%20%E0%AE%87%E0%AE%A4%E0%AF%88%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%BF%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AF%87%E0%AE%9A%20%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AF%81%E0%AE%95%E0%AE%BF%E0%AE%B1%E0%AF%87%E0%AE%A9%E0%AF%8D.">விக்னேஷுக்கு WhatsApp</a><a class="of-b of-mail" lang="en" href="mailto:vigneshraja2021@gmail.com?subject=Sample%20website%20for%20Sree%20Rayan%20Enterprises">Email Vignesh</a><a class="of-b of-mail" lang="ta" href="mailto:vigneshraja2021@gmail.com?subject=Sree%20Rayan%20Enterprises%20-%20%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AE%BF%20%E0%AE%B5%E0%AE%B2%E0%AF%88%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B3%E0%AE%AE%E0%AF%8D">விக்னேஷுக்கு மின்னஞ்சல்</a></div><p class="of-more"><a href="#offer"><span lang="en">What you get and how it works</span><span lang="ta">கிடைப்பவை, எப்படி நடக்கும்</span></a></p></div></div></aside>
 <section class="sec" id="work"><div class="wrap">
 <div class="sec-top"><h2><span lang="en">Four kinds of work</span><span lang="ta">நான்கு வகைப் பணிகள்</span></h2><div class="conv" aria-hidden="true"><svg class="plant" viewBox="0 0 640 420" role="img" aria-label="Jaw crusher feeding rock onto a conveyor belt">
 <path class="pile" d="M520 380Q590 300 640 380Z"/>
@@ -224,9 +302,10 @@ footer{padding:30px 0 36px}
 <section class="sec" id="contact"><div class="wrap">
 <div class="cbox"><div><p class="pill"><span lang="en">Hosur</span><span lang="ta">ஓசூர்</span></p><h2><span lang="en">Reach the works</span><span lang="ta">தொடர்புகொள்ள</span></h2><p class="lead"><span lang="en">Three ways to get in touch.</span><span lang="ta">தொடர்புகொள்ள மூன்று வழிகள்.</span></p></div><ol class="reach"><li><span class="n" aria-hidden="true">01</span><div class="rt"><h3><span lang="en">Phone</span><span lang="ta">தொலைபேசி</span></h3><p><span lang="en">Call either number.</span><span lang="ta">இரண்டில் ஏதாவது ஒரு எண்ணில் அழையுங்கள்.</span></p></div><div class="ra"><a class="go tel" href="tel:+919500473747">+91 95004 73747</a><a class="go tel" href="tel:+918608032213">+91 86080 32213</a></div></li><li><span class="n" aria-hidden="true">02</span><div class="rt"><h3><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></h3><p><span lang="en">Write to this address.</span><span lang="ta">இந்த முகவரிக்கு மின்னஞ்சல் அனுப்புங்கள்.</span></p></div><div class="ra"><a class="go mail" href="mailto:srerayan@gmail.com">srerayan@gmail.com</a></div></li><li><span class="n" aria-hidden="true">03</span><div class="rt"><h3><span lang="en">Address</span><span lang="ta">முகவரி</span></h3><p><span lang="en">Come in person to this address.</span><span lang="ta">இந்த முகவரிக்கு நேரில் வாருங்கள்.</span></p></div><div class="ra"><p class="addr">D.No.539/16-F, Sy No.71/2, Kamandoddi, Hosur, Krishnagiri (Dt), Tamil Nadu - 635109</p></div></li></ol></div>
 </div></section>
+<aside class="offer of-end" id="offer" data-seller aria-label="Offer from Vignesh, the web designer. Not from Sree Rayan Enterprises."><div class="wrap"><div class="of-card"><p class="of-from"><span class="of-mark" aria-hidden="true"></span><span class="of-ft"><span lang="en">From Vignesh, the web designer who made this sample. Not from Sree Rayan Enterprises.</span><span lang="ta">இந்த மாதிரியை உருவாக்கிய வலை வடிவமைப்பாளர் விக்னேஷிடமிருந்து. Sree Rayan Enterprises நிறுவனத்திடமிருந்து அல்ல.</span></span></p><div class="of-lead"><h2><span lang="en">Want this as your own website?</span><span lang="ta">இதை உங்கள் சொந்த வலைத்தளமாக வேண்டுமா?</span></h2><p class="of-intro"><span lang="en">The full offer: what it costs, what you get and the three steps.</span><span lang="ta">முழு விவரம்: கட்டணம், உங்களுக்குக் கிடைப்பவை, மூன்று படிகள்.</span></p></div><div class="of-grid"><div class="of-col of-c1"><h3><span lang="en">What it costs</span><span lang="ta">கட்டணம்</span></h3><ul class="of-prices"><li><span class="of-amt"><span lang="en">Rs 5,999</span><span lang="ta">ரூ 5,999</span></span><span class="of-what"><span lang="en">One-page site</span><span lang="ta">ஒரு பக்க வலைத்தளம்</span></span></li><li><span class="of-amt"><span lang="en">Rs 9,999</span><span lang="ta">ரூ 9,999</span></span><span class="of-what"><span lang="en">Up to 5 pages</span><span lang="ta">5 பக்கங்கள் வரை</span></span></li></ul><ul class="of-terms"><li><span lang="en">First-year .in domain and hosting included.</span><span lang="ta">முதல் ஆண்டுக்கான .in டொமைனும் ஹோஸ்டிங்கும் இதில் அடங்கும்.</span></li><li><span lang="en">Rs 1,999 a year from the second year.</span><span lang="ta">இரண்டாம் ஆண்டு முதல் ஆண்டுக்கு ரூ 1,999.</span></li><li><span lang="en">Half is paid after you approve this sample, the balance before go-live.</span><span lang="ta">இந்த மாதிரியை நீங்கள் ஒப்புக்கொண்ட பிறகு பாதித் தொகை, வெளியீட்டுக்கு முன் மீதித் தொகை.</span></li><li><span lang="en">The domain is registered in your name.</span><span lang="ta">டொமைன் உங்கள் பெயரிலேயே பதிவு செய்யப்படும்.</span></li></ul></div><div class="of-col of-c2"><h3><span lang="en">What you get</span><span lang="ta">உங்களுக்குக் கிடைப்பவை</span></h3><ul class="of-get"><li><span lang="en">Works on phones</span><span lang="ta">மொபைல் போன்களிலும் சரியாகத் தெரியும்</span></li><li><span lang="en">English and Tamil</span><span lang="ta">ஆங்கிலம், தமிழ் இரண்டிலும்</span></li><li><span lang="en">Your own .in domain</span><span lang="ta">உங்கள் சொந்த .in டொமைன்</span></li><li><span lang="en">Call and email buttons</span><span lang="ta">அழைப்பு, மின்னஞ்சல் பொத்தான்கள்</span></li><li><span lang="en">Your address shown as text</span><span lang="ta">உங்கள் முகவரி எழுத்தாக</span></li><li><span lang="en">Free changes to this sample before you pay</span><span lang="ta">பணம் செலுத்தும் முன் இந்த மாதிரியில் இலவச மாற்றங்கள்</span></li></ul></div><div class="of-col of-c3"><h3><span lang="en">How it works</span><span lang="ta">எப்படி நடக்கும்</span></h3><ol class="of-steps"><li><span class="of-n" aria-hidden="true">1</span><div><h4><span lang="en">You approve this sample</span><span lang="ta">இந்த மாதிரியை ஒப்புக்கொள்கிறீர்கள்</span></h4><p><span lang="en">Ask for changes first if you want any. They are free before you pay.</span><span lang="ta">மாற்றங்கள் வேண்டுமானால் முதலில் கேளுங்கள். பணம் செலுத்தும் முன் அவை இலவசம்.</span></p></div></li><li><span class="of-n" aria-hidden="true">2</span><div><h4><span lang="en">You pay half</span><span lang="ta">பாதித் தொகையைச் செலுத்துகிறீர்கள்</span></h4><p><span lang="en">Half the price, after you approve this sample.</span><span lang="ta">இந்த மாதிரியை ஒப்புக்கொண்ட பிறகு, விலையில் பாதி.</span></p></div></li><li><span class="of-n" aria-hidden="true">3</span><div><h4><span lang="en">Live within 3 days</span><span lang="ta">3 நாட்களுக்குள் வெளியீடு</span></h4><p><span lang="en">Your site goes live within 3 days after you approve this sample. You pay the balance before go-live.</span><span lang="ta">மாதிரியை ஒப்புக்கொண்ட 3 நாட்களுக்குள் உங்கள் வலைத்தளம் வெளியாகும். மீதித் தொகையை வெளியீட்டுக்கு முன் செலுத்துகிறீர்கள்.</span></p></div></li></ol></div></div><ul class="of-prom"><li><span lang="en">Ready to go live within 3 days after you approve this sample.</span><span lang="ta">இந்த மாதிரியை நீங்கள் ஒப்புக்கொண்ட பிறகு 3 நாட்களுக்குள் வெளியிடத் தயார்.</span></li><li><span lang="en">Changes to this sample are free before you pay.</span><span lang="ta">நீங்கள் பணம் செலுத்தும் முன் இந்த மாதிரியில் செய்யும் மாற்றங்கள் இலவசம்.</span></li></ul><div class="of-talk"><div><h3><span lang="en">Talk to Vignesh</span><span lang="ta">விக்னேஷிடம் பேசுங்கள்</span></h3><p class="of-who"><span lang="en">Vignesh, web designer</span><span lang="ta">விக்னேஷ், வலை வடிவமைப்பாளர்</span><br><span class="num">9080647802</span> · <span class="of-email">vigneshraja2021@gmail.com</span></p></div><div class="of-btns"><a class="of-b of-call" href="tel:+919080647802"><span lang="en">Call Vignesh</span><span lang="ta">விக்னேஷை அழைக்க</span> <span class="num">9080647802</span></a><a class="of-b of-wa" lang="en" href="https://wa.me/919080647802?text=Hi%20Vignesh%2C%20I%20saw%20the%20sample%20website%20for%20Sree%20Rayan%20Enterprises.%20I%27d%20like%20to%20talk%20about%20it.">WhatsApp Vignesh</a><a class="of-b of-wa" lang="ta" href="https://wa.me/919080647802?text=%E0%AE%B5%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%20%E0%AE%B5%E0%AE%BF%E0%AE%95%E0%AF%8D%E0%AE%A9%E0%AF%87%E0%AE%B7%E0%AF%8D%2C%20Sree%20Rayan%20Enterprises%20%E0%AE%A8%E0%AE%BF%E0%AE%B1%E0%AF%81%E0%AE%B5%E0%AE%A9%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%95%20%E0%AE%89%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%AF%20%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AE%BF%20%E0%AE%B5%E0%AE%B2%E0%AF%88%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B3%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%88%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%87%E0%AE%A9%E0%AF%8D.%20%E0%AE%87%E0%AE%A4%E0%AF%88%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%BF%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AF%87%E0%AE%9A%20%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AF%81%E0%AE%95%E0%AE%BF%E0%AE%B1%E0%AF%87%E0%AE%A9%E0%AF%8D.">விக்னேஷுக்கு WhatsApp</a><a class="of-b of-mail" lang="en" href="mailto:vigneshraja2021@gmail.com?subject=Sample%20website%20for%20Sree%20Rayan%20Enterprises">Email Vignesh</a><a class="of-b of-mail" lang="ta" href="mailto:vigneshraja2021@gmail.com?subject=Sree%20Rayan%20Enterprises%20-%20%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AE%BF%20%E0%AE%B5%E0%AE%B2%E0%AF%88%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B3%E0%AE%AE%E0%AF%8D">விக்னேஷுக்கு மின்னஞ்சல்</a></div></div></div></div></aside>
 </main>
 <footer><div class="wrap"><p class="disc"><span lang="en">This page is a sample made without the business asking for it. It uses only facts from the business&#x27;s own public page (<span class="url">https://srerayan.wixsite.com/hosur</span>), read on 14 Dec 2026. It is not their official website. Made with AI assistance.</span><span lang="ta">இந்தப் பக்கம் வணிகம் கேட்காமலேயே உருவாக்கிய மாதிரி. வணிகத்தின் சொந்தப் பொதுப் பக்கத்தில் (<span class="url">https://srerayan.wixsite.com/hosur</span>) 14 டிசம்பர் 2026 அன்று பார்த்த தகவல்களை மட்டுமே இது பயன்படுத்துகிறது. இது அவர்களின் அதிகாரப்பூர்வ வலைத்தளம் அல்ல. AI உதவியுடன் உருவாக்கப்பட்டது.</span></p><p class="disc ill"><span lang="en">Illustrative image, not a photo of this business.</span><span lang="ta">மாதிரிப் படம், இந்த நிறுவனத்தின் புகைப்படம் அல்ல.</span></p></div></footer>
-<nav class="dock" aria-label="Call or email" style="--n:2"><a class="d-call" href="tel:+919500473747"><span lang="en">Call</span><span lang="ta">அழைக்க</span></a><a class="d-mail" href="mailto:srerayan@gmail.com"><span lang="en">Email</span><span lang="ta">மின்னஞ்சல்</span></a></nav>
+<nav class="dock" aria-label="Call Sree Rayan Enterprises, or get this website from the web designer" style="--n:2"><a class="d-call" href="tel:+919500473747"><b><span lang="en">Call</span><span lang="ta">அழைக்க</span></b><small>Sree Rayan</small></a><a class="d-get" lang="en" data-seller href="https://wa.me/919080647802?text=Hi%20Vignesh%2C%20I%20saw%20the%20sample%20website%20for%20Sree%20Rayan%20Enterprises.%20I%27d%20like%20to%20talk%20about%20it." aria-label="Get this website. Offer from Vignesh, the web designer. Not from Sree Rayan Enterprises."><b>Get this website</b><small>from the web designer</small></a><a class="d-get" lang="ta" data-seller href="https://wa.me/919080647802?text=%E0%AE%B5%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%20%E0%AE%B5%E0%AE%BF%E0%AE%95%E0%AF%8D%E0%AE%A9%E0%AF%87%E0%AE%B7%E0%AF%8D%2C%20Sree%20Rayan%20Enterprises%20%E0%AE%A8%E0%AE%BF%E0%AE%B1%E0%AF%81%E0%AE%B5%E0%AE%A9%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%95%20%E0%AE%89%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%AF%20%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AE%BF%20%E0%AE%B5%E0%AE%B2%E0%AF%88%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B3%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%88%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%87%E0%AE%A9%E0%AF%8D.%20%E0%AE%87%E0%AE%A4%E0%AF%88%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%BF%E0%AE%AA%E0%AF%8D%20%E0%AE%AA%E0%AF%87%E0%AE%9A%20%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AF%81%E0%AE%95%E0%AE%BF%E0%AE%B1%E0%AF%87%E0%AE%A9%E0%AF%8D." aria-label="வலைத்தளம் பெற. வலை வடிவமைப்பாளர் விக்னேஷ் வழங்குவது. Sree Rayan Enterprises நிறுவனத்திடமிருந்து அல்ல."><b>வலைத்தளம் பெற</b><small>வடிவமைப்பாளரிடம்</small></a></nav>
 <script>
 (function(){
  var d=document.documentElement,bs=document.querySelectorAll('.lang button');
@@ -237,7 +316,8 @@ footer{padding:30px 0 36px}
   for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',bs[i].getAttribute('data-set')===l?'true':'false');
   try{localStorage.setItem('lang',l)}catch(e){}fit()}
  for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){set(this.getAttribute('data-set'))});
- function fit(){var h=document.querySelector('main section');if(h)d.style.setProperty('--top',Math.round(h.getBoundingClientRect().top+window.pageYOffset)+'px')}
+ function fit(){var h=document.querySelector('main section');if(h)d.style.setProperty('--top',Math.round(h.getBoundingClientRect().top+window.pageYOffset)+'px');
+  var k=document.querySelector('.dock');if(k&&k.offsetHeight)d.style.setProperty('--dockh',k.offsetHeight+'px')}
  fit();window.addEventListener('resize',fit);
  var s=null;try{s=localStorage.getItem('lang')}catch(e){}
  if(s==='ta'||s==='en')set(s);
